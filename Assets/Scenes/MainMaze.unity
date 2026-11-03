@@ -3103,8 +3103,6 @@ MonoBehaviour:
   playerTwoHealth: {fileID: 1558349826}
   playerOneHealthFill: {fileID: 872270985}
   playerTwoHealthFill: {fileID: 1841599994}
-  playerOneStaminaFill: {fileID: 0}
-  playerTwoStaminaFill: {fileID: 0}
 --- !u!4 &221937639
 Transform:
   m_ObjectHideFlags: 0
@@ -3134,7 +3132,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4747492622070323749, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 4747492622070323749, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7107,7 +7105,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4747492622070323749, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4747492622070323749, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
       propertyPath: m_LocalPosition.y
