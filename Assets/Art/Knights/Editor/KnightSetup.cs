@@ -23,7 +23,7 @@ using UnityEngine;
 public static class KnightSetup
 {
     // ---- tweak these -------------------------------------------------------
-    const string Root = "Assets/Knights";
+    const string Root = "Assets/Art/Knights";
     const int PixelsPerUnit = 32;      // 64px frame = 2 world units wide
     const float PivotY = 0.09375f;     // feet sit 6px above the bottom of the 64px frame (6 / 64)
 
