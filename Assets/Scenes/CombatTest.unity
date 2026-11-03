@@ -3118,13 +3118,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 515516866746641542, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 920574421}
-    - targetCorrespondingSourceObject: {fileID: 515516866746641542, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 920574420}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
 --- !u!4 &223931511 stripped
 Transform:
@@ -5688,47 +5682,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 872270983}
   m_CullTransparentMesh: 1
---- !u!1 &920574415 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 515516866746641542, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
-  m_PrefabInstance: {fileID: 223931510}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &920574420
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 920574415}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9955370e0575a8149896758163a36be1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  attackBinding: <Keyboard>/q
-  damage: 10
-  cooldown: 0.5
-  attackRange: 0.8
-  attackRadius: 0.5
---- !u!114 &920574421
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 920574415}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13d6e35e0180a0f498e099f050c944d7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
-  onHealthChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  onDefeated:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &999340105
 GameObject:
   m_ObjectHideFlags: 0
@@ -5866,11 +5819,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 999340105}
   m_CullTransparentMesh: 1
---- !u!1 &1071870522 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 515516866746641542, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
-  m_PrefabInstance: {fileID: 1558349824}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1136405056
 GameObject:
   m_ObjectHideFlags: 0
@@ -6269,55 +6217,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 515516866746641542, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1558349831}
-    - targetCorrespondingSourceObject: {fileID: 515516866746641542, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1558349830}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
 --- !u!4 &1558349825 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4747492622070323749, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
   m_PrefabInstance: {fileID: 1558349824}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1558349830
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1071870522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9955370e0575a8149896758163a36be1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  attackBinding: <Keyboard>/comma
-  damage: 10
-  cooldown: 0.5
-  attackRange: 0.8
-  attackRadius: 0.5
---- !u!114 &1558349831
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1071870522}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13d6e35e0180a0f498e099f050c944d7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
-  onHealthChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  onDefeated:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!1 &1625254378
 GameObject:
   m_ObjectHideFlags: 0
