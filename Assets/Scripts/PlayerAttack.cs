@@ -20,12 +20,14 @@ public class PlayerAttack : MonoBehaviour
     private InputAction attackAction;
     private PlayerMovement movement;
     private Health health;
+    private KnightVisualInput visuals;
     private float nextAttackTime;
 
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
         health = GetComponent<Health>();
+        visuals = GetComponentInChildren<KnightVisualInput>();
         attackAction = new InputAction("Attack", InputActionType.Button, attackBinding);
     }
 
@@ -40,8 +42,9 @@ public class PlayerAttack : MonoBehaviour
 
     private void TryAttack()
     {
-        if (!AttackEnabled || health.IsDefeated || Time.time < nextAttackTime) return;
+        if (!AttackEnabled || health.IsDefeated || Time.time < nextAttackTime || (visuals != null && visuals.IsShielding)) return;
         nextAttackTime = Time.time + cooldown;
+        if (visuals != null) visuals.PlaySwing();
 
         Vector2 origin = transform.position;
         Vector2 center = origin + movement.FacingDirection * attackRange;
@@ -54,6 +57,8 @@ public class PlayerAttack : MonoBehaviour
             if (target == null || target == health || target.IsDefeated) continue;  // only damage the opponent
             if (!alreadyHit.Add(target)) continue;                                   // one swing hits once
             if (WallBetween(origin, target.transform.position)) continue;            // no hitting through walls
+            var targetVisuals = target.GetComponentInChildren<KnightVisualInput>();
+            if (targetVisuals != null && targetVisuals.IsShielding) continue;
 
             target.TakeDamage(damage);
             Debug.Log($"{name} hit {target.name}: {target.CurrentHealth}/{target.MaxHealth}");
@@ -88,3 +93,4 @@ public class PlayerAttack : MonoBehaviour
         Gizmos.DrawWireSphere((Vector2)transform.position + dir * attackRange, attackRadius);
     }
 }
+

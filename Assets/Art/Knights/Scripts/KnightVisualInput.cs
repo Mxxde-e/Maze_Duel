@@ -9,7 +9,17 @@ public class KnightVisualInput : MonoBehaviour
     private KnightAnimator knight;
     private SpriteRenderer sprite;
     private PlayerMovement movement;
-    private float nextSwing;
+    public bool IsShielding
+    {
+        get
+        {
+            var keys = Keyboard.current;
+            return keys != null && (movement == null || movement.MovementEnabled) &&
+                (playerOne ? keys.eKey : keys.periodKey).isPressed;
+        }
+    }
+
+    public void PlaySwing() { if (knight != null) knight.Swing(); }
 
     private void Awake()
     {
@@ -23,14 +33,8 @@ public class KnightVisualInput : MonoBehaviour
         var keys = Keyboard.current;
         if (keys == null) return;
         bool enabled = movement == null || movement.MovementEnabled;
-        bool shield = enabled && (playerOne ? keys.eKey : keys.periodKey).isPressed;
+        bool shield = enabled && IsShielding;
         knight.SetShield(shield);
-        if (enabled && !shield && Time.time >= nextSwing &&
-            (playerOne ? keys.qKey : keys.commaKey).wasPressedThisFrame)
-        {
-            knight.Swing();
-            nextSwing = Time.time + 0.5f;
-        }
         if (movement != null && Mathf.Abs(movement.FacingDirection.x) > 0.1f)
             sprite.flipX = (movement.FacingDirection.x > 0f) != artworkFacesRight;
     }

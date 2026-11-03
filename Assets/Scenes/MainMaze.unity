@@ -3099,6 +3099,12 @@ MonoBehaviour:
   playerTwoPortrait: {fileID: 21300000, guid: a8d042d87e89e48a6a4c0c654f190e4a, type: 3}
   playerOne: {fileID: 1021307322}
   playerTwo: {fileID: 1891847033}
+  playerOneHealth: {fileID: 223931512}
+  playerTwoHealth: {fileID: 1558349826}
+  playerOneHealthFill: {fileID: 872270985}
+  playerTwoHealthFill: {fileID: 1841599994}
+  playerOneStaminaFill: {fileID: 0}
+  playerTwoStaminaFill: {fileID: 0}
 --- !u!4 &221937639
 Transform:
   m_ObjectHideFlags: 0
@@ -3128,11 +3134,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4747492622070323749, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.5
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 4747492622070323749, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4747492622070323749, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
       propertyPath: m_LocalPosition.z
@@ -3183,6 +3189,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4747492622070323749, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
   m_PrefabInstance: {fileID: 223931510}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &223931512 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2836349045507123593, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
+  m_PrefabInstance: {fileID: 223931510}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13d6e35e0180a0f498e099f050c944d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
 --- !u!1 &316301902
 GameObject:
   m_ObjectHideFlags: 0
@@ -3411,7 +3428,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4294948953
   m_fontColor: {r: 0.35, g: 0.72, b: 1, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -3424,7 +3441,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -6221,7 +6238,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: <color=#59B8FF>P1</color>  WASD Move | Q Attack          <color=#FF6262>P2</color>  Arrow Keys Move | , Attack
+  m_text: <color=#59B8FF>P1</color>  WASD Move | Q Attack | E Shield     <color=#FF6262>P2</color>  Arrows Move | , Attack | . Shield
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -6248,8 +6265,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 30
-  m_fontSizeBase: 30
+  m_fontSize: 26
+  m_fontSizeBase: 26
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -6515,7 +6532,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4289257727
   m_fontColor: {r: 1, g: 0.88, b: 0.66, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -6528,7 +6545,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
@@ -7090,11 +7107,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4747492622070323749, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4747492622070323749, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4747492622070323749, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -7145,6 +7162,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 4747492622070323749, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
   m_PrefabInstance: {fileID: 1558349824}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1558349826 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7094406949739898026, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
+  m_PrefabInstance: {fileID: 1558349824}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13d6e35e0180a0f498e099f050c944d7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
 --- !u!1 &1625254378
 GameObject:
   m_ObjectHideFlags: 0
@@ -13238,7 +13266,7 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4294967295
+    rgba: 4285581823
   m_fontColor: {r: 1, g: 0.79, b: 0.44, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
@@ -13251,7 +13279,7 @@ MonoBehaviour:
   m_spriteAsset: {fileID: 0}
   m_tintAllSprites: 0
   m_StyleSheet: {fileID: 0}
-  m_TextStyleHashCode: 0
+  m_TextStyleHashCode: -1183493901
   m_overrideHtmlColors: 0
   m_faceColor:
     serializedVersion: 2
