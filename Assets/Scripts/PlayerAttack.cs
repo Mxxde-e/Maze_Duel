@@ -1,0 +1,90 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+[RequireComponent(typeof(PlayerMovement))]
+[RequireComponent(typeof(Health))]
+public class PlayerAttack : MonoBehaviour
+{
+    [Header("Controls")]
+    [SerializeField] private string attackBinding = "<Keyboard>/q";
+
+    [Header("Attack")]
+    [SerializeField] private int damage = 10;
+    [SerializeField] private float cooldown = 0.5f;
+    [SerializeField] private float attackRange = 0.8f;   // how far in front of the player the swing is centred
+    [SerializeField] private float attackRadius = 0.5f;  // size of the swing area
+
+    public bool AttackEnabled { get; private set; } = true;
+
+    private InputAction attackAction;
+    private PlayerMovement movement;
+    private Health health;
+    private float nextAttackTime;
+
+    private void Awake()
+    {
+        movement = GetComponent<PlayerMovement>();
+        health = GetComponent<Health>();
+        attackAction = new InputAction("Attack", InputActionType.Button, attackBinding);
+    }
+
+    private void OnEnable() => attackAction.Enable();
+    private void OnDisable() => attackAction.Disable();
+
+    private void Update()
+    {
+        if (attackAction.WasPressedThisFrame())
+            TryAttack();
+    }
+
+    private void TryAttack()
+    {
+        if (!AttackEnabled || health.IsDefeated || Time.time < nextAttackTime) return;
+        nextAttackTime = Time.time + cooldown;
+
+        Vector2 origin = transform.position;
+        Vector2 center = origin + movement.FacingDirection * attackRange;
+        Collider2D[] hits = Physics2D.OverlapCircleAll(center, attackRadius);
+
+        HashSet<Health> alreadyHit = new HashSet<Health>();
+        foreach (Collider2D hit in hits)
+        {
+            Health target = hit.GetComponentInParent<Health>();
+            if (target == null || target == health || target.IsDefeated) continue;  // only damage the opponent
+            if (!alreadyHit.Add(target)) continue;                                   // one swing hits once
+            if (WallBetween(origin, target.transform.position)) continue;            // no hitting through walls
+
+            target.TakeDamage(damage);
+            Debug.Log($"{name} hit {target.name}: {target.CurrentHealth}/{target.MaxHealth}");
+        }
+    }
+
+    // True if anything solid that isn't a player lies on the line between the two points
+    private bool WallBetween(Vector2 from, Vector2 to)
+    {
+        RaycastHit2D[] hits = Physics2D.LinecastAll(from, to);
+        foreach (RaycastHit2D h in hits)
+        {
+            if (h.collider.isTrigger) continue;
+            if (h.collider.GetComponentInParent<Health>() != null) continue;  // a player, not a wall
+            return true;
+        }
+        return false;
+    }
+
+    // The round manager calls this
+    public void SetAttackEnabled(bool canAttack)
+    {
+        AttackEnabled = canAttack;
+    }
+
+    // Shows the swing area when the player is selected in the Scene view
+    private void OnDrawGizmosSelected()
+    {
+        PlayerMovement m = GetComponent<PlayerMovement>();
+        Vector2 dir = (Application.isPlaying && m != null) ? m.FacingDirection : Vector2.down;
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere((Vector2)transform.position + dir * attackRange, attackRadius);
+    }
+}
