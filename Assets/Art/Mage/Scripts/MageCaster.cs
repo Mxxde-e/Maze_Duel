@@ -1,15 +1,15 @@
 using UnityEngine;
 
 /// <summary>
-/// Put this on the mage (same object as the Animator). Call Cast() from your attack input.
-/// The Cast animation has an Animation Event on its release frame that calls OnCastRelease(),
-/// which spawns the fireball exactly when the staff thrusts forward.
+/// Lives on the mage's visual (same object as its Animator). Cast(direction) plays the cast animation;
+/// an Animation Event on the release frame calls OnCastRelease(), which spawns the fireball exactly when
+/// the staff thrusts forward. MageAttack (on the player root) calls Cast for you.
 /// </summary>
 [RequireComponent(typeof(Animator))]
 public class MageCaster : MonoBehaviour
 {
     public GameObject fireballPrefab;
-    public Vector2 defaultAim = Vector2.right;   // MageSetup sets Red to left
+    public Vector2 defaultAim = Vector2.right;
 
     [Header("Where the staff orb is at the release frame (relative to the feet)")]
     public float muzzleForward = 0.8f;
@@ -33,7 +33,7 @@ public class MageCaster : MonoBehaviour
     /// <summary>Cast in the last aim direction (or the default).</summary>
     public bool Cast() => Cast(aim);
 
-    /// <summary>Cast toward a direction, e.g. your movement or aim vector. Returns false while on cooldown.</summary>
+    /// <summary>Cast toward a direction, e.g. PlayerMovement.FacingDirection. Returns false while on cooldown.</summary>
     public bool Cast(Vector2 direction)
     {
         if (Time.time < nextCastTime) return false;
@@ -54,12 +54,12 @@ public class MageCaster : MonoBehaviour
         }
 
         Vector3 pos = transform.position + new Vector3(aim.x * muzzleForward, muzzleHeight + aim.y * muzzleForward, 0f);
-        float angle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;   // sprite is drawn facing right
+        float angle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;   // the fireball sprite is drawn facing right
         GameObject go = Instantiate(fireballPrefab, pos, Quaternion.Euler(0f, 0f, angle));
 
-        // The shooter is whichever object holds the health script (so a collider on the parent is ignored too).
-        IDamageable health = GetComponentInParent<IDamageable>();
-        Transform shooterRoot = health is Component c ? c.transform : transform;
+        // The shooter is whichever object holds the Health script, so a collider on the player root is ignored too.
+        Health health = GetComponentInParent<Health>();
+        Transform shooterRoot = health != null ? health.transform : transform;
 
         Fireball fireball = go.GetComponent<Fireball>();
         if (fireball != null) fireball.Launch(aim, shooterRoot);

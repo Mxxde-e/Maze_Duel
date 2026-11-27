@@ -10,28 +10,33 @@ using UnityEngine;
 /// <summary>
 /// One-click setup for the mage + fireball.   Menu: Tools > Mage > Build Mage and Fireball
 ///
-///   1. Fireball: imports the frames (pivot on the ball), builds Fly + Explode clips, an Animator Controller
+///   1. Finds the Mage folder by itself (it looks for the fireball frames, so it works wherever you put the folder).
+///   2. Fireball: imports the frames (pivot on the ball), builds Fly + Explode clips, an Animator Controller
 ///      and a Fireball prefab (SpriteRenderer, Animator, kinematic Rigidbody2D, trigger CircleCollider2D, Fireball script).
-///   2. Mages (Blue / Red): imports the frames (pivot at the feet), builds Idle + Cast clips, a controller with a
-///      "Cast" trigger, and a prefab with SpriteRenderer, Animator and MageCaster (fireball already assigned).
-///   3. Adds an Animation Event on the Cast clip's release frame that calls MageCaster.OnCastRelease().
+///   3. Mages (Blue / Red): imports the frames (pivot at the feet), builds Idle + Cast clips, a controller with a
+///      "Cast" trigger, and a prefab with SpriteRenderer, Animator, MageCaster (fireball assigned) and SpriteFacing.
+///   4. Adds an Animation Event on the Cast clip's release frame that calls MageCaster.OnCastRelease().
 ///
-/// Existing clips / controllers / prefabs are never overwritten. To rebuild, delete Assets/Mage/Animations and
-/// Assets/Mage/Prefabs, then run it again.
+/// Existing clips / controllers / prefabs are never overwritten. To rebuild, delete <Mage folder>/Animations and
+/// <Mage folder>/Prefabs, then run it again.
 /// </summary>
 public static class MageSetup
 {
     // ---- tweak these -------------------------------------------------------
-    const string Root = "Assets/Mage";
     const int PixelsPerUnit = 32;
     const float FeetPivotY = 0.09375f;          // feet are 6px above the bottom of the 64px frame
     const int CastReleaseFrame = 3;             // must match CAST_RELEASE_FRAME in generate_mage.py
     const float IdleFps = 6f, CastFps = 12f, FlyFps = 12f, ExplodeFps = 14f;
     // ------------------------------------------------------------------------
 
+    static string root = "Assets/Mage";         // filled in by FindRoot()
+
     [MenuItem("Tools/Mage/Build Mage and Fireball")]
     public static void BuildAll()
     {
+        AssetDatabase.Refresh();
+        if (!FindRoot()) return;
+
         GameObject fireball = BuildFireball();
         if (fireball == null) return;
 
@@ -40,17 +45,39 @@ public static class MageSetup
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
-        Debug.Log("Mage: finished. Prefabs are in " + Root + "/Prefabs");
+        Debug.Log("Mage: finished. Prefabs are in " + root + "/Prefabs");
+    }
+
+    // The fireball frames live in <root>/Sprites/Fireball/, so find one and walk up three levels.
+    static bool FindRoot()
+    {
+        foreach (string guid in AssetDatabase.FindAssets("fireball_fly_00"))
+        {
+            string p = AssetDatabase.GUIDToAssetPath(guid);
+            if (!p.EndsWith(".png", StringComparison.OrdinalIgnoreCase)) continue;
+            if (Path.GetFileNameWithoutExtension(p) != "fireball_fly_00") continue;
+
+            string fireballDir = Path.GetDirectoryName(p).Replace('\\', '/');   // <root>/Sprites/Fireball
+            string spritesDir = Path.GetDirectoryName(fireballDir).Replace('\\', '/');
+            root = Path.GetDirectoryName(spritesDir).Replace('\\', '/');
+            Debug.Log("Mage: using the folder " + root);
+            return true;
+        }
+
+        Debug.LogError("Mage: couldn't find fireball_fly_00.png anywhere in the project. " +
+                       "Check that the Mage folder was copied in with its Sprites/Fireball subfolder, " +
+                       "and that the files show up in the Project window.");
+        return false;
     }
 
     // ---- fireball ----------------------------------------------------------
     static GameObject BuildFireball()
     {
-        string spriteDir = $"{Root}/Sprites/Fireball";
-        string animDir = $"{Root}/Animations/Fireball";
-        string prefabPath = $"{Root}/Prefabs/Fireball.prefab";
+        string spriteDir = $"{root}/Sprites/Fireball";
+        string animDir = $"{root}/Animations/Fireball";
+        string prefabPath = $"{root}/Prefabs/Fireball.prefab";
         EnsureFolder(animDir);
-        EnsureFolder($"{Root}/Prefabs");
+        EnsureFolder($"{root}/Prefabs");
 
         // The ball sits 24px from the left of its 32px frame, so put the pivot there:
         // the object's position is then the centre of the ball, and rotating it spins around the ball.
@@ -59,7 +86,8 @@ public static class MageSetup
         Sprite[] boom = LoadSprites(spriteDir, "fireball_explode_", new Vector2(0.5f, 0.5f));
         if (fly.Length == 0 || boom.Length == 0)
         {
-            Debug.LogError("Mage: fireball sprites not found in " + spriteDir);
+            Debug.LogError($"Mage: expected fireball_fly_* and fireball_explode_* PNGs in {spriteDir}, " +
+                           $"but found {fly.Length} fly and {boom.Length} explode frames.");
             return null;
         }
 
@@ -115,17 +143,18 @@ public static class MageSetup
     static void BuildMage(string team, GameObject fireballPrefab)
     {
         string lower = team.ToLower();
-        string spriteDir = $"{Root}/Sprites/{team}";
-        string animDir = $"{Root}/Animations/{team}";
+        string spriteDir = $"{root}/Sprites/{team}";
+        string animDir = $"{root}/Animations/{team}";
         EnsureFolder(animDir);
-        EnsureFolder($"{Root}/Prefabs");
+        EnsureFolder($"{root}/Prefabs");
 
         Vector2 feet = new Vector2(0.5f, FeetPivotY);
         Sprite[] idle = LoadSprites(spriteDir, $"mage_{lower}_idle_", feet);
         Sprite[] cast = LoadSprites(spriteDir, $"mage_{lower}_cast_", feet);
         if (idle.Length == 0 || cast.Length == 0)
         {
-            Debug.LogError($"Mage: sprites for {team} not found in {spriteDir}");
+            Debug.LogError($"Mage: expected mage_{lower}_idle_* and mage_{lower}_cast_* PNGs in {spriteDir}, " +
+                           $"but found {idle.Length} idle and {cast.Length} cast frames.");
             return;
         }
 
@@ -156,7 +185,7 @@ public static class MageSetup
             back.duration = 0f;
         }
 
-        string prefabPath = $"{Root}/Prefabs/Mage{team}.prefab";
+        string prefabPath = $"{root}/Prefabs/Mage{team}.prefab";
         if (AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath) != null) return;
 
         var go = new GameObject($"Mage{team}");
@@ -171,6 +200,9 @@ public static class MageSetup
         caster.fireballPrefab = fireballPrefab;
         caster.defaultAim = team == "Red" ? Vector2.left : Vector2.right;   // red is drawn facing left
 
+        var facing = go.AddComponent<SpriteFacing>();
+        facing.spriteFacesLeft = team == "Red";
+
         PrefabUtility.SaveAsPrefabAsset(go, prefabPath);
         UnityEngine.Object.DestroyImmediate(go);
     }
@@ -178,19 +210,21 @@ public static class MageSetup
     // ---- shared helpers ----------------------------------------------------
     static Sprite[] LoadSprites(string dir, string prefix, Vector2 pivot)
     {
-        if (!Directory.Exists(dir)) return new Sprite[0];
+        if (!AssetDatabase.IsValidFolder(dir)) return new Sprite[0];
 
-        string[] files = Directory.GetFiles(dir, prefix + "*.png")
-            .Where(f => f.EndsWith(".png", StringComparison.OrdinalIgnoreCase))
-            .Select(f => f.Replace('\\', '/'))
-            .OrderBy(f => f, StringComparer.Ordinal)     // names are zero-padded: _00, _01, ...
+        string[] paths = AssetDatabase.FindAssets("t:Texture2D", new[] { dir })
+            .Select(g => AssetDatabase.GUIDToAssetPath(g))
+            .Where(p => p.EndsWith(".png", StringComparison.OrdinalIgnoreCase)
+                        && Path.GetFileName(p).StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            .Distinct()
+            .OrderBy(p => p, StringComparer.Ordinal)      // names are zero-padded: _00, _01, ...
             .ToArray();
 
         var result = new List<Sprite>();
-        foreach (string f in files)
+        foreach (string p in paths)
         {
-            ConfigureTexture(f, pivot);
-            result.Add(AssetDatabase.LoadAssetAtPath<Sprite>(f));
+            ConfigureTexture(p, pivot);
+            result.Add(AssetDatabase.LoadAssetAtPath<Sprite>(p));
         }
         return result.ToArray();
     }

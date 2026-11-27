@@ -1,31 +1,35 @@
-MAGE + FIREBALL
-===============
+MAGE + FIREBALL  (v2 - works with Health / PlayerMovement / MazeRoundManager)
+=============================================================================
 
 Contents
-  Sprites/Blue, Sprites/Red   64x64 mage frames (blue faces right, red faces left, same feet pivot as the knights)
-  Sprites/Fireball            fireball_fly (4 frames, 32x32) and fireball_explode (6 frames, 48x48)
+  Sprites/Blue, Sprites/Red   64x64 mage frames (blue drawn facing right, red drawn facing left; same feet pivot as the knights)
+  Sprites/Fireball            fireball_fly (4 frames) and fireball_explode (6 frames)
   Sheets/                     the same frames as sprite sheets
-  Editor/MageSetup.cs         one-click importer / animation / prefab builder
-  Scripts/Fireball.cs         the projectile (flies, explodes, damages)
-  Scripts/MageCaster.cs       Cast(direction) -> plays the animation -> spawns the fireball on the release frame
-  Scripts/IDamageable.cs      tiny interface your health script implements so fireballs can hurt it
-  Scripts/MageTestInput.cs    optional test keys (F = P1 cast, J = P2 cast)
-  Source/                     the Python that draws every frame (generate_mage.py needs generate_knights.py beside it)
+  Editor/MageSetup.cs         one-click importer / animation / prefab builder (finds its own folder)
+  Scripts/Fireball.cs         the projectile: flies, explodes, calls Health.TakeDamage (damage = 15 by default)
+  Scripts/MageCaster.cs       on the mage visual: Cast(direction) -> animation -> fireball spawns on the release frame
+  Scripts/MageAttack.cs       on the PLAYER ROOT: reads the attack input, casts toward PlayerMovement.FacingDirection
+  Scripts/SpriteFacing.cs     on the visual: flips the sprite left/right to match FacingDirection
+  Scripts/MageTestInput.cs    optional test keys (F = P1, J = P2) - not needed once MageAttack is set up
+  Source/                     the Python that draws every frame
 
-Animations
-  Idle   4 frames @ 6 fps, loops
-  Cast   6 frames @ 12 fps: raise, charge, charge peak, RELEASE (frame 3), follow-through, recover
-  Fireball Fly (loops) and Explode (plays once, then the object is destroyed)
+Build
+  1. Delete the old Assets/Mage folder (if any), then copy this "Mage" folder into Assets.
+  2. Tools > Mage > Build Mage and Fireball. The Console should say which folder it is using.
 
-Setup
-  1. Copy the "Mage" folder into Assets (so you get Assets/Mage).
-  2. Wait for Unity to compile, then run  Tools > Mage > Build Mage and Fireball.
-  3. Drag MageBlue / MageRed from Assets/Mage/Prefabs into a scene. Optionally add MageTestInput and press Play.
-  4. In your health script add ": IDamageable" to the class and make sure it has public void TakeDamage(int amount).
-  5. From your attack input call:  GetComponent<MageCaster>().Cast(aimDirection);
+Put a mage in the game (try Player 1 first)
+  1. On the Player1 root: untick/remove PlayerAttack (so no sword swing), and hide or remove its placeholder SpriteRenderer.
+  2. Add the MageAttack component to the Player1 root and drag in the same attack InputActionReference the sword used.
+  3. Drag Assets/Mage/Prefabs/MageBlue.prefab onto Player1 so it becomes a CHILD. Set its local Y so the feet sit at the bottom
+     of the collider (the prefab's pivot is at the feet).
+  4. In MazeRoundManager.SetPlayerEnabled add these two lines after the PlayerAttack ones:
+         var mage = player.GetComponent<MageAttack>();
+         if (mage != null) mage.SetAttackEnabled(value);
+  5. Press Play, press the attack key.
 
 Notes
-  - The setup never overwrites existing clips/controllers/prefabs. To rebuild, delete Assets/Mage/Animations and Assets/Mage/Prefabs.
-  - Fireball.cs uses rb.linearVelocity (Unity 6). On Unity 2022 or older, change it to rb.velocity.
-  - Fireballs ignore every collider under the shooter's IDamageable object, and ignore trigger colliders (pickups etc.).
-  - Settings used: Pixels Per Unit 32, Point filter, no compression. Frames are 64px, so keep PPU the same as the knights.
+  - Fireball damage / speed / lifetime are public fields on Assets/Mage/Prefabs/Fireball.prefab. Players have 100 health.
+  - Fireballs ignore every collider under the shooter's Health object and explode on walls and other players.
+  - Fireball.cs uses rb.linearVelocity (Unity 6). On Unity 2022 or older change it to rb.velocity.
+  - The setup never overwrites existing clips/controllers/prefabs. To rebuild, delete <Mage folder>/Animations and /Prefabs.
+  - Pixels Per Unit is 32 (same as the knights). If the characters look too big next to your tiles, change PixelsPerUnit in MageSetup.cs.
