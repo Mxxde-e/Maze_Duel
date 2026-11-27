@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
+using UnityEngine.InputSystem;
 
 public class MazeRoundManager : MonoBehaviour
 {
@@ -24,6 +25,12 @@ public class MazeRoundManager : MonoBehaviour
     [SerializeField] private Button startMatchButton;
     [SerializeField] private TMP_Text playerOneHealthLabel;
     [SerializeField] private TMP_Text playerTwoHealthLabel;
+    [Header("Pause menu")]
+    [SerializeField] private GameObject pausePanel;
+    [SerializeField] private Button resumeButton;
+
+    public bool IsPaused { get; private set; }
+    private float previousTimeScale = 1f;
 
     private static string playerOneName = "Player 1";
     private static string playerTwoName = "Player 2";
@@ -44,6 +51,7 @@ public class MazeRoundManager : MonoBehaviour
     private void Awake()
     {
         winnerPanel.SetActive(false);
+        if (pausePanel != null) pausePanel.SetActive(false);
         if (playerSetupPanel != null) playerSetupPanel.SetActive(!skipSetupOnce);
     }
 
@@ -52,6 +60,7 @@ public class MazeRoundManager : MonoBehaviour
         if (playerOneHealth != null) { playerOneHealth.onHealthChanged.AddListener(UpdatePlayerOne); playerOneHealth.onDefeated.AddListener(PlayerOneDefeated); UpdatePlayerOne(playerOneHealth.CurrentHealth, playerOneHealth.MaxHealth); }
         if (playerTwoHealth != null) { playerTwoHealth.onHealthChanged.AddListener(UpdatePlayerTwo); playerTwoHealth.onDefeated.AddListener(PlayerTwoDefeated); UpdatePlayerTwo(playerTwoHealth.CurrentHealth, playerTwoHealth.MaxHealth); }
         if (startMatchButton != null) startMatchButton.onClick.AddListener(StartMatch);
+        if (resumeButton != null) resumeButton.onClick.AddListener(ResumeMatch);
         UpdateNameLabels();
         SetPlayersEnabled(false);
         if (skipSetupOnce || playerSetupPanel == null)
@@ -63,11 +72,43 @@ public class MazeRoundManager : MonoBehaviour
 
     private void Update()
     {
+        if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            TogglePause();
         if (enableGameplayFrame >= 0 && Time.frameCount >= enableGameplayFrame)
         {
             enableGameplayFrame = -1;
-            if (!roundOver) SetPlayersEnabled(true);
+            if (!roundOver && !IsPaused) SetPlayersEnabled(true);
         }
+    }
+
+    public void TogglePause()
+    {
+        if (!matchStarted || roundOver || pausePanel == null) return;
+        if (IsPaused) ResumeMatch();
+        else PauseMatch();
+    }
+
+    public void PauseMatch()
+    {
+        if (!matchStarted || roundOver || IsPaused || pausePanel == null) return;
+        previousTimeScale = Time.timeScale;
+        IsPaused = true;
+        enableGameplayFrame = -1;
+        SetPlayersEnabled(false);
+        Time.timeScale = 0f;
+        pausePanel.SetActive(true);
+        if (resumeButton != null && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(resumeButton.gameObject);
+    }
+
+    public void ResumeMatch()
+    {
+        if (!IsPaused) return;
+        IsPaused = false;
+        Time.timeScale = previousTimeScale;
+        if (pausePanel != null) pausePanel.SetActive(false);
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        enableGameplayFrame = Time.frameCount + 1;
     }
 
     public void StartMatch()
@@ -119,6 +160,8 @@ public class MazeRoundManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (IsPaused) Time.timeScale = previousTimeScale;
+        if (resumeButton != null) resumeButton.onClick.RemoveListener(ResumeMatch);
         if (startMatchButton != null) startMatchButton.onClick.RemoveListener(StartMatch);
         if (playerOneHealth != null) { playerOneHealth.onHealthChanged.RemoveListener(UpdatePlayerOne); playerOneHealth.onDefeated.RemoveListener(PlayerOneDefeated); }
         if (playerTwoHealth != null) { playerTwoHealth.onHealthChanged.RemoveListener(UpdatePlayerTwo); playerTwoHealth.onDefeated.RemoveListener(PlayerTwoDefeated); }
@@ -133,6 +176,7 @@ public class MazeRoundManager : MonoBehaviour
     {
         if (!matchStarted || roundOver || (winner != 1 && winner != 2)) return;
         roundOver = true;
+        if (IsPaused) ResumeMatch();
         enableGameplayFrame = -1;
         SetPlayersEnabled(false);
         winnerText.richText = false;
@@ -144,6 +188,7 @@ public class MazeRoundManager : MonoBehaviour
 
     public void PlayAgain()
     {
+        if (IsPaused) ResumeMatch();
         skipSetupOnce = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
