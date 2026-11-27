@@ -28,6 +28,8 @@ public class MazeRoundManager : MonoBehaviour
     [Header("Pause menu")]
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private Button resumeButton;
+    [SerializeField] private Button restartButton;
+    [SerializeField] private Button quitButton;
 
     public bool IsPaused { get; private set; }
     private float previousTimeScale = 1f;
@@ -61,6 +63,8 @@ public class MazeRoundManager : MonoBehaviour
         if (playerTwoHealth != null) { playerTwoHealth.onHealthChanged.AddListener(UpdatePlayerTwo); playerTwoHealth.onDefeated.AddListener(PlayerTwoDefeated); UpdatePlayerTwo(playerTwoHealth.CurrentHealth, playerTwoHealth.MaxHealth); }
         if (startMatchButton != null) startMatchButton.onClick.AddListener(StartMatch);
         if (resumeButton != null) resumeButton.onClick.AddListener(ResumeMatch);
+        if (restartButton != null) restartButton.onClick.AddListener(PlayAgain);
+        if (quitButton != null) quitButton.onClick.AddListener(QuitGame);
         UpdateNameLabels();
         SetPlayersEnabled(false);
         if (skipSetupOnce || playerSetupPanel == null)
@@ -162,6 +166,8 @@ public class MazeRoundManager : MonoBehaviour
     {
         if (IsPaused) Time.timeScale = previousTimeScale;
         if (resumeButton != null) resumeButton.onClick.RemoveListener(ResumeMatch);
+        if (restartButton != null) restartButton.onClick.RemoveListener(PlayAgain);
+        if (quitButton != null) quitButton.onClick.RemoveListener(QuitGame);
         if (startMatchButton != null) startMatchButton.onClick.RemoveListener(StartMatch);
         if (playerOneHealth != null) { playerOneHealth.onHealthChanged.RemoveListener(UpdatePlayerOne); playerOneHealth.onDefeated.RemoveListener(PlayerOneDefeated); }
         if (playerTwoHealth != null) { playerTwoHealth.onHealthChanged.RemoveListener(UpdatePlayerTwo); playerTwoHealth.onDefeated.RemoveListener(PlayerTwoDefeated); }
@@ -191,5 +197,15 @@ public class MazeRoundManager : MonoBehaviour
         if (IsPaused) ResumeMatch();
         skipSetupOnce = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    public void QuitGame()
+    {
+        if (IsPaused) ResumeMatch();
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 }
