@@ -23,7 +23,7 @@ using UnityEngine;
 public static class KnightSetup
 {
     // ---- tweak these -------------------------------------------------------
-    const string Root = "Assets/Art/Knights";
+    static string Root = "Assets/Knights";   // filled in by FindRoot(), so the folder can live anywhere
     const int PixelsPerUnit = 32;      // 64px frame = 2 world units wide
     const float PivotY = 0.09375f;     // feet sit 6px above the bottom of the 64px frame (6 / 64)
 
@@ -39,12 +39,36 @@ public static class KnightSetup
     [MenuItem("Tools/Knights/Build Animations and Prefabs")]
     public static void BuildAll()
     {
+        AssetDatabase.Refresh();
+        if (!FindRoot()) return;
+
         foreach (string team in new[] { "Blue", "Red" })
             BuildTeam(team);
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
         Debug.Log("Knights: finished. Prefabs are in " + Root + "/Prefabs");
+    }
+
+    // The blue idle frames live in <root>/Sprites/Blue/, so find one and walk up three levels.
+    static bool FindRoot()
+    {
+        foreach (string guid in AssetDatabase.FindAssets("blue_idle_00"))
+        {
+            string p = AssetDatabase.GUIDToAssetPath(guid);
+            if (!p.EndsWith(".png", StringComparison.OrdinalIgnoreCase)) continue;
+            if (Path.GetFileNameWithoutExtension(p) != "blue_idle_00") continue;
+
+            string teamDir = Path.GetDirectoryName(p).Replace('\\', '/');        // <root>/Sprites/Blue
+            string spritesDir = Path.GetDirectoryName(teamDir).Replace('\\', '/');
+            Root = Path.GetDirectoryName(spritesDir).Replace('\\', '/');
+            Debug.Log("Knights: using the folder " + Root);
+            return true;
+        }
+
+        Debug.LogError("Knights: couldn't find blue_idle_00.png anywhere in the project. " +
+                       "Check that the Knights folder was copied in with its Sprites subfolders.");
+        return false;
     }
 
     static void BuildTeam(string team)

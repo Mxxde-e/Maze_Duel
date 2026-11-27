@@ -18,6 +18,10 @@ public class MageCaster : MonoBehaviour
     [Header("Timing")]
     public float cooldown = 0.8f;
 
+    [Header("Sound (optional)")]
+    public AudioClip castSound;
+    [Range(0f, 1f)] public float castVolume = 0.8f;
+
     static readonly int CastHash = Animator.StringToHash("Cast");
 
     Animator animator;
@@ -56,6 +60,8 @@ public class MageCaster : MonoBehaviour
         Vector3 pos = transform.position + new Vector3(aim.x * muzzleForward, muzzleHeight + aim.y * muzzleForward, 0f);
         float angle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;   // the fireball sprite is drawn facing right
         GameObject go = Instantiate(fireballPrefab, pos, Quaternion.Euler(0f, 0f, angle));
+
+        if (castSound != null) AudioSource.PlayClipAtPoint(castSound, pos, castVolume);
 
         // The shooter is whichever object holds the Health script, so a collider on the player root is ignored too.
         Health health = GetComponentInParent<Health>();

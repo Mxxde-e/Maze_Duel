@@ -2,9 +2,10 @@ using UnityEngine;
 
 /// <summary>
 /// The projectile. Flies in a straight line, explodes on the first solid thing it touches,
-/// and calls Health.TakeDamage on any player it hits.
+/// and calls Health.TakeDamage on any player it hits, unless that player is shielding
+/// (same rule as the sword in PlayerAttack).
 /// Needs on the same object: Rigidbody2D (Kinematic), a trigger Collider2D, and an Animator with a
-/// Fly state and an "Explode" trigger. MageSetup builds all of that for you.
+/// Fly state and an "Explode" trigger. MageSetup builds all of that.
 /// </summary>
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(Collider2D))]
@@ -14,6 +15,10 @@ public class Fireball : MonoBehaviour
     public int damage = 15;            // players have 100 health, so 15 = 7 hits
     public float lifetime = 3f;        // explodes on its own after this long
     public float explodeTime = 0.45f;  // how long the explosion animation stays before the object is destroyed
+
+    [Header("Sound (optional)")]
+    public AudioClip hitSound;
+    [Range(0f, 1f)] public float hitVolume = 0.8f;
 
     static readonly int ExplodeHash = Animator.StringToHash("Explode");
 
@@ -52,7 +57,14 @@ public class Fireball : MonoBehaviour
         // Ignore trigger zones (pickups, sensors) unless they belong to a player.
         if (other.isTrigger && target == null) return;
 
-        if (target != null) target.TakeDamage(damage);
+        if (target != null)
+        {
+            // A raised shield blocks the fireball, the same way it blocks the sword.
+            KnightVisualInput shield = target.GetComponentInChildren<KnightVisualInput>();
+            bool blocked = shield != null && shield.IsShielding;
+            if (!blocked) target.TakeDamage(damage);
+        }
+
         Explode();
     }
 
@@ -64,6 +76,7 @@ public class Fireball : MonoBehaviour
 
         rb.linearVelocity = Vector2.zero;
         col.enabled = false;
+        if (hitSound != null) AudioSource.PlayClipAtPoint(hitSound, transform.position, hitVolume);
         if (animator != null) animator.SetTrigger(ExplodeHash);
         Destroy(gameObject, explodeTime);
     }

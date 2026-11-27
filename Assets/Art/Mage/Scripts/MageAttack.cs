@@ -2,48 +2,47 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// The mage's version of PlayerAttack. Put it on the player ROOT (next to PlayerMovement and Health).
-/// On the first press of the attack action it asks the MageCaster (on the mage visual child) to cast
-/// in the player's facing direction.
-/// MazeRoundManager turns it on and off through SetAttackEnabled, the same as PlayerAttack.
+/// The mage's version of PlayerAttack. Lives on the player ROOT (next to PlayerMovement and Health).
+/// Uses the same per-player key setup as PlayerAttack: a string binding such as "<Keyboard>/t".
+/// On a press it asks the MageCaster (on the mage visual child) to cast toward PlayerMovement.FacingDirection.
+/// The cooldown lives on MageCaster. MazeRoundManager switches it on and off through SetAttackEnabled.
 /// </summary>
 [RequireComponent(typeof(PlayerMovement))]
+[RequireComponent(typeof(Health))]
 public class MageAttack : MonoBehaviour
 {
     [Header("Controls")]
-    [SerializeField] private InputActionReference attackAction;   // same action this player's sword uses
+    [SerializeField] private string attackBinding = "<Keyboard>/t";   // copy this player's value from their PlayerAttack
 
+    public bool AttackEnabled { get; private set; } = true;
+
+    private InputAction attackAction;
     private PlayerMovement movement;
+    private Health health;
     private MageCaster caster;
-    private bool attackEnabled = true;
 
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
+        health = GetComponent<Health>();
         caster = GetComponentInChildren<MageCaster>();
+        attackAction = new InputAction("Attack", InputActionType.Button, attackBinding);
     }
 
-    private void OnEnable()
-    {
-        if (attackAction != null) attackAction.action.Enable();
-    }
-
-    private void OnDisable()
-    {
-        if (attackAction != null) attackAction.action.Disable();
-    }
+    private void OnEnable() => attackAction.Enable();
+    private void OnDisable() => attackAction.Disable();
 
     private void Update()
     {
-        if (!attackEnabled || caster == null || attackAction == null) return;
+        if (!attackAction.WasPressedThisFrame()) return;
+        if (!AttackEnabled || health.IsDefeated || caster == null) return;
 
-        if (attackAction.action.WasPressedThisFrame())
-            caster.Cast(movement.FacingDirection);
+        caster.Cast(movement.FacingDirection);
     }
 
-    // The round manager calls this (pause, round over, before the match starts).
-    public void SetAttackEnabled(bool value)
+    // The round manager calls this
+    public void SetAttackEnabled(bool canAttack)
     {
-        attackEnabled = value;
+        AttackEnabled = canAttack;
     }
 }
