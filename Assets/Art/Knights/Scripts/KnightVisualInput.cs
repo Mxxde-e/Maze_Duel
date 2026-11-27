@@ -15,7 +15,7 @@ public class KnightVisualInput : MonoBehaviour
         {
             var keys = Keyboard.current;
             return keys != null && (movement == null || movement.MovementEnabled) &&
-                (playerOne ? keys.eKey : keys.periodKey).isPressed;
+                (playerOne ? keys.yKey : keys.periodKey).isPressed;
         }
     }
 

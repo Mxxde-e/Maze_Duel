@@ -1,0 +1,55 @@
+MAZE DUEL - MATTHEW'S IMPLEMENTATION AND TEST NOTES
+Prepared November 27, 2026
+
+PLAYER 1 CONTROLS UPDATE
+Movement: WASD. Attack: T. Shield: Y. Player 2 remains arrow keys/comma/period. Updated the Player1 prefab, attack default, shield code, setup screen, HUD, pause screen, CombatTest controls, and README. Checked the runtime attack action resolves T. Physical keyboard testing is still required for comfort and simultaneous key combinations.
+
+SCOPE
+Custom player names and a pause menu were implemented with AI assistance in the existing Canvas UI and MazeRoundManager. This note describes verified behaviour, not a full team submission or a claim that all planned game features are complete.
+
+CUSTOM PLAYER NAMES
+Players can enter names of up to 16 characters before a match. Empty and whitespace-only entries fall back to Player 1 and Player 2. Names appear beside health bars and in the winner message. Gameplay is disabled during name entry. Play Again retains names for the current game session and reloads the scene with full health and the original spawn positions. A new application session starts with the defaults. Text markup is disabled in the displayed names.
+
+PAUSE MENU
+The round manager checks Escape during a running match and toggles the pause menu. Pause stores the previous time scale, sets Time.timeScale to zero, and disables both players' movement and attacks. The menu lists both control layouts and includes Resume. Resume restores the previous time scale and enables gameplay on the following frame. Pause is ignored during name entry and after a winner is displayed. Music continues while paused.
+
+VERIFIED EDITOR CHECKS
+- Blank and whitespace-only names fall back to Player 1 / Player 2.
+- Custom names are trimmed and appear on the correct health labels.
+- Name handling limits input to 16 characters.
+- Defeat displays the correct custom winner name.
+- Play Again retains names, restores 100 health, and restores spawn positions.
+- Both players' movement and attacks are disabled during name entry.
+- Pause freezes game time and sets both players' movement and attack flags to disabled.
+- Calling the attack routine while paused does not cause damage.
+- Resume responds to a UI pointer-click event and restores gameplay.
+- Repeated pause/resume method calls work.
+- Reloading the round from a paused state restores normal time and health.
+- Screens were captured and visually reviewed for readable controls and buttons.
+
+TEST LIMITATIONS / STILL TO CHECK
+The behaviour checks used Unity evaluation, method calls, and UI callbacks. Synthetic Escape events were not received by the unfocused Game view, so physical keyboard Escape pause/resume remains a required manual check. A complete two-person keyboard match has not been verified as part of this work.
+
+BUILD
+A Windows build completed successfully at Builds/Windows/MazeDuel.exe. Distribute the entire Windows folder, not just the executable. Build outputs are ignored by Git. The first standalone launch initialized the engine, but a targetable window was not confirmed before computer control was stopped. The startup log reported stripped post-processing shader warnings. Do not describe the standalone playthrough as verified yet.
+
+FINAL HANDS-ON CHECKLIST
+1. Run MazeDuel.exe from Builds/Windows, keeping all accompanying files together.
+2. Enter two names and start the match; repeat with blank entries.
+3. Press Escape and confirm the pause menu appears and neither player can move or attack.
+4. Click Resume; repeat using Escape to resume.
+5. Play until each player wins once; check winner name and portrait.
+6. Click Play Again; confirm names remain and health/positions reset.
+7. Have two people test simultaneous key combinations on the actual keyboard.
+8. Repeat after teammates supply new maps, combat feedback, or power-up changes.
+
+FILES
+Assets/Scripts/MazeRoundManager.cs - name setup, round flow, pause/resume.
+Assets/Scenes/MainMaze.unity - Canvas panels and serialized references.
+README.md - current features, controls, setup, build instructions and credits.
+
+REMAINING TEAM WORK
+This version does not implement chest spawning/pickups, map rotation, dash, hazards, selectable classes, or ranged weapons. Teammates' newer work must be supplied, integrated, and tested separately. Final course requirements and the final submission deadline still need confirmation.
+
+REPOSITORY STATUS
+The pause, README, and documentation work was left uncommitted for review. No new push, pull request, main-branch merge, or public deployment was performed during this work. The previously recurring font asset change needs separate review before including it in a commit.

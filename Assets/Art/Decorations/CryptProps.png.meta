@@ -1,0 +1,351 @@
+fileFormatVersion: 2
+guid: e5469f1cf111c38478759a35b25a1c9b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7635586176775632622
+    second: CryptProps_0
+  - first:
+      213: 1025462446695978576
+    second: CryptProps_1
+  - first:
+      213: -7823632565277297427
+    second: CryptProps_2
+  - first:
+      213: -6116546928674146473
+    second: CryptProps_3
+  - first:
+      213: 292485095541768445
+    second: CryptProps_4
+  - first:
+      213: -9114614264443095254
+    second: CryptProps_5
+  - first:
+      213: -6286805146735628882
+    second: CryptProps_6
+  - first:
+      213: -2231559893490743741
+    second: CryptProps_7
+  - first:
+      213: 233566152675616438
+    second: CryptProps_8
+  - first:
+      213: 1198675290746917472
+    second: CryptProps_9
+  - first:
+      213: 4220238402631960646
+    second: CryptProps_10
+  - first:
+      213: -6633663959827710848
+    second: CryptProps_11
+  - first:
+      213: 5803754857602441292
+    second: CryptProps_12
+  - first:
+      213: -6786311713146931163
+    second: CryptProps_13
+  - first:
+      213: 9170677662759316508
+    second: CryptProps_14
+  - first:
+      213: -5857042328818696272
+    second: CryptProps_15
+  - first:
+      213: 3256531247515739829
+    second: CryptProps_16
+  - first:
+      213: 8762263432811811116
+    second: CryptProps_17
+  - first:
+      213: -2764897440866018869
+    second: CryptProps_18
+  - first:
+      213: -303754339449013978
+    second: CryptProps_19
+  - first:
+      213: -2014902813081989841
+    second: CryptProps_20
+  - first:
+      213: 326214746910519492
+    second: CryptProps_21
+  - first:
+      213: 7408375724700038427
+    second: CryptProps_22
+  - first:
+      213: 5080978550722705503
+    second: CryptProps_23
+  - first:
+      213: 617447690544835617
+    second: CryptProps_24
+  - first:
+      213: 3509535241164964201
+    second: CryptProps_25
+  - first:
+      213: -846476616882227729
+    second: CryptProps_26
+  - first:
+      213: 7685828853075487166
+    second: CryptProps_27
+  - first:
+      213: -7222985425816595926
+    second: CryptProps_28
+  - first:
+      213: 7794947301468144004
+    second: CryptProps_29
+  - first:
+      213: -8703738214252054555
+    second: CryptProps_30
+  - first:
+      213: 7010561364680258679
+    second: CryptProps_31
+  - first:
+      213: -2082875176243232688
+    second: CryptProps_32
+  - first:
+      213: -52167974866204879
+    second: CryptProps_33
+  - first:
+      213: -4767810331078100889
+    second: CryptProps_34
+  - first:
+      213: 1035303102389768356
+    second: CryptProps_35
+  - first:
+      213: -9191490621237766295
+    second: CryptProps_36
+  - first:
+      213: 8590233749007010720
+    second: CryptProps_37
+  - first:
+      213: 3454066245593661823
+    second: CryptProps_38
+  - first:
+      213: -3231224905080389490
+    second: CryptProps_39
+  - first:
+      213: 4532138493511774346
+    second: CryptProps_40
+  - first:
+      213: -2614356753652467274
+    second: CryptProps_41
+  - first:
+      213: 9157103638433281352
+    second: CryptProps_42
+  - first:
+      213: 1051750546181017059
+    second: CryptProps_43
+  - first:
+      213: -8273167398218856326
+    second: CryptProps_44
+  - first:
+      213: 4564989712280479732
+    second: CryptProps_45
+  - first:
+      213: 3244348916317431988
+    second: CryptProps_46
+  - first:
+      213: -6244979726398268361
+    second: CryptProps_47
+  - first:
+      213: -927893236890047759
+    second: CryptProps_48
+  - first:
+      213: 1023317037458390257
+    second: CryptProps_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 470.59998
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WoodenCrate
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 94
+        width: 438
+        height: 502
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a0c752c07c81244892c36e0470002cf
+      internalID: -1548255514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WoodenBarrel
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 89
+        width: 418
+        height: 494
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5c18fca8b9edc04390ce9860a181f2b
+      internalID: -707609690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RockPile
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 95
+        width: 478
+        height: 383
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e10521fd07b8984db7f0c8b6a74f304
+      internalID: -751883225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2652b4b24d6bd2d469237e8c504e1aa5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RockPile: -751883225
+      WoodenBarrel: -707609690
+      WoodenCrate: -1548255514
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

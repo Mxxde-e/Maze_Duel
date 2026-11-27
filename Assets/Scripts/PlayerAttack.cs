@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 public class PlayerAttack : MonoBehaviour
 {
     [Header("Controls")]
-    [SerializeField] private string attackBinding = "<Keyboard>/q";
+    [SerializeField] private string attackBinding = "<Keyboard>/t";
 
     [Header("Attack")]
     [SerializeField] private int damage = 10;
