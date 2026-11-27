@@ -160,6 +160,8 @@ public class MazeRoundManager : MonoBehaviour
         player.SetMovementEnabled(value);
         var attack = player.GetComponent<PlayerAttack>();
         if (attack != null) attack.SetAttackEnabled(value);
+        var mage = player.GetComponent<MageAttack>();
+        if (mage != null) mage.SetAttackEnabled(value);
     }
 
     private void OnDestroy()
