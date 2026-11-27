@@ -20,7 +20,7 @@ public class CryptAtmosphere : MonoBehaviour
         {
             if (torchLights[i] == null) continue;
             Vector3 p = torchLights[i].position;
-            positions[i] = new Vector4(p.x, p.y, 3.3f, i * 1.731f);
+            positions[i] = new Vector4(p.x, p.y, 4f, i * 1.731f);
         }
         lightingMaterial.SetVectorArray("_TorchPositions", positions);
         lightingMaterial.SetFloat("_TorchCount", count);

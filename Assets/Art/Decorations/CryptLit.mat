@@ -45,9 +45,9 @@ Material:
     - _TorchCount: 13
     - _ZWrite: 0
     m_Colors:
-    - _Ambient: {r: 1, g: 1, b: 1, a: 1}
-    - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _Ambient: {r: 0.81886786, g: 0.81886786, b: 0.81886786, a: 1}
+    - _Color: {r: 1, g: 0.9339622, b: 0.9339622, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
-    - _Warmth: {r: 0.28, g: 0.1, b: 0.015, a: 1}
+    - _Warmth: {r: 1, g: 0.9026311, b: 0.8584906, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
