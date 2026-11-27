@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using TMPro;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using TMPro;
 
 public class MazeRoundManager : MonoBehaviour
 {
@@ -16,40 +17,134 @@ public class MazeRoundManager : MonoBehaviour
     [SerializeField] private Health playerTwoHealth;
     [SerializeField] private Image playerOneHealthFill;
     [SerializeField] private Image playerTwoHealthFill;
-    private bool roundOver;
+    [Header("Player names")]
+    [SerializeField] private GameObject playerSetupPanel;
+    [SerializeField] private TMP_InputField playerOneNameInput;
+    [SerializeField] private TMP_InputField playerTwoNameInput;
+    [SerializeField] private Button startMatchButton;
+    [SerializeField] private TMP_Text playerOneHealthLabel;
+    [SerializeField] private TMP_Text playerTwoHealthLabel;
 
-    private void Awake() { winnerPanel.SetActive(false); }
+    private static string playerOneName = "Player 1";
+    private static string playerTwoName = "Player 2";
+    private static bool skipSetupOnce;
+    private bool roundOver;
+    private bool matchStarted;
+    // Wait one frame after leaving the input field before accepting gameplay keys.
+    private int enableGameplayFrame = -1;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetSession()
+    {
+        playerOneName = "Player 1";
+        playerTwoName = "Player 2";
+        skipSetupOnce = false;
+    }
+
+    private void Awake()
+    {
+        winnerPanel.SetActive(false);
+        if (playerSetupPanel != null) playerSetupPanel.SetActive(!skipSetupOnce);
+    }
 
     private void Start()
     {
         if (playerOneHealth != null) { playerOneHealth.onHealthChanged.AddListener(UpdatePlayerOne); playerOneHealth.onDefeated.AddListener(PlayerOneDefeated); UpdatePlayerOne(playerOneHealth.CurrentHealth, playerOneHealth.MaxHealth); }
         if (playerTwoHealth != null) { playerTwoHealth.onHealthChanged.AddListener(UpdatePlayerTwo); playerTwoHealth.onDefeated.AddListener(PlayerTwoDefeated); UpdatePlayerTwo(playerTwoHealth.CurrentHealth, playerTwoHealth.MaxHealth); }
+        if (startMatchButton != null) startMatchButton.onClick.AddListener(StartMatch);
+        UpdateNameLabels();
+        SetPlayersEnabled(false);
+        if (skipSetupOnce || playerSetupPanel == null)
+        {
+            skipSetupOnce = false;
+            BeginMatch();
+        }
     }
+
+    private void Update()
+    {
+        if (enableGameplayFrame >= 0 && Time.frameCount >= enableGameplayFrame)
+        {
+            enableGameplayFrame = -1;
+            if (!roundOver) SetPlayersEnabled(true);
+        }
+    }
+
+    public void StartMatch()
+    {
+        if (matchStarted || roundOver) return;
+        playerOneName = CleanName(playerOneNameInput != null ? playerOneNameInput.text : "", "Player 1");
+        playerTwoName = CleanName(playerTwoNameInput != null ? playerTwoNameInput.text : "", "Player 2");
+        UpdateNameLabels();
+        BeginMatch();
+    }
+
+    private static string CleanName(string value, string fallback)
+    {
+        value = (value ?? "").Trim();
+        value = value.Replace("\n", "").Replace("\r", "").Replace("\t", " ");
+        if (string.IsNullOrWhiteSpace(value)) return fallback;
+        return value.Length > 16 ? value.Substring(0, 16) : value;
+    }
+
+    private void UpdateNameLabels()
+    {
+        if (playerOneHealthLabel != null) { playerOneHealthLabel.richText = false; playerOneHealthLabel.text = playerOneName + "  HEALTH"; }
+        if (playerTwoHealthLabel != null) { playerTwoHealthLabel.richText = false; playerTwoHealthLabel.text = playerTwoName + "  HEALTH"; }
+    }
+
+    private void BeginMatch()
+    {
+        matchStarted = true;
+        if (playerOneNameInput != null) playerOneNameInput.DeactivateInputField();
+        if (playerTwoNameInput != null) playerTwoNameInput.DeactivateInputField();
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        if (playerSetupPanel != null) playerSetupPanel.SetActive(false);
+        enableGameplayFrame = Time.frameCount + 1;
+    }
+
+    private void SetPlayersEnabled(bool value)
+    {
+        SetPlayerEnabled(playerOne, value);
+        SetPlayerEnabled(playerTwo, value);
+    }
+
+    private static void SetPlayerEnabled(PlayerMovement player, bool value)
+    {
+        if (player == null) return;
+        player.SetMovementEnabled(value);
+        var attack = player.GetComponent<PlayerAttack>();
+        if (attack != null) attack.SetAttackEnabled(value);
+    }
+
     private void OnDestroy()
     {
+        if (startMatchButton != null) startMatchButton.onClick.RemoveListener(StartMatch);
         if (playerOneHealth != null) { playerOneHealth.onHealthChanged.RemoveListener(UpdatePlayerOne); playerOneHealth.onDefeated.RemoveListener(PlayerOneDefeated); }
         if (playerTwoHealth != null) { playerTwoHealth.onHealthChanged.RemoveListener(UpdatePlayerTwo); playerTwoHealth.onDefeated.RemoveListener(PlayerTwoDefeated); }
     }
+
     private void UpdatePlayerOne(int current, int max) { if (playerOneHealthFill != null) playerOneHealthFill.fillAmount = max > 0 ? (float)current / max : 0; }
     private void UpdatePlayerTwo(int current, int max) { if (playerTwoHealthFill != null) playerTwoHealthFill.fillAmount = max > 0 ? (float)current / max : 0; }
     private void PlayerOneDefeated() { ShowWinner(2); }
     private void PlayerTwoDefeated() { ShowWinner(1); }
 
-    // Integration point: call ShowWinner(1) or ShowWinner(2) when health reaches zero.
     public void ShowWinner(int winner)
     {
-        if (roundOver || (winner != 1 && winner != 2)) return;
+        if (!matchStarted || roundOver || (winner != 1 && winner != 2)) return;
         roundOver = true;
-        if (playerOne != null) playerOne.SetMovementEnabled(false);
-        if (playerTwo != null) playerTwo.SetMovementEnabled(false);
-        if (playerOne != null) { var attack = playerOne.GetComponent<PlayerAttack>(); if (attack != null) attack.SetAttackEnabled(false); }
-        if (playerTwo != null) { var attack = playerTwo.GetComponent<PlayerAttack>(); if (attack != null) attack.SetAttackEnabled(false); }
-        winnerText.text = "PLAYER " + winner + " WINS!";
+        enableGameplayFrame = -1;
+        SetPlayersEnabled(false);
+        winnerText.richText = false;
+        winnerText.text = (winner == 1 ? playerOneName : playerTwoName) + " WINS!";
         winnerText.color = winner == 1 ? new Color(0.35f, 0.72f, 1f) : new Color(1f, 0.39f, 0.38f);
         winnerPortrait.sprite = winner == 1 ? playerOnePortrait : playerTwoPortrait;
         winnerPanel.SetActive(true);
     }
 
-    public void PlayAgain() { SceneManager.LoadScene(SceneManager.GetActiveScene().name); }
+    public void PlayAgain()
+    {
+        skipSetupOnce = true;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
 }
-
