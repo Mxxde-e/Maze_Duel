@@ -1,6 +1,9 @@
 MAZE DUEL - MATTHEW'S IMPLEMENTATION AND TEST NOTES
 Prepared November 27, 2026
 
+PLAYER 1 CONTROLS UPDATE
+Movement: WASD. Attack: T. Shield: Y. Player 2 remains arrow keys/comma/period. Updated the Player1 prefab, attack default, shield code, setup screen, HUD, pause screen, CombatTest controls, and README. Checked the runtime attack action resolves T. Physical keyboard testing is still required for comfort and simultaneous key combinations.
+
 SCOPE
 Custom player names and a pause menu were implemented with AI assistance in the existing Canvas UI and MazeRoundManager. This note describes verified behaviour, not a full team submission or a claim that all planned game features are complete.
 

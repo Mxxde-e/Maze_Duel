@@ -23,11 +23,11 @@ This version is local multiplayer: both players use the same computer and keyboa
 | Action | Player 1 | Player 2 |
 |---|---|---|
 | Move | WASD | Arrow keys |
-| Attack | Q | Comma (,) |
-| Shield | E | Period (.) |
+| Attack | T | Comma (,) |
+| Shield | Y | Period (.) |
 | Pause / resume | Escape (shared) | Escape (shared) |
 
-Players cannot attack while shielding. Shields currently block attacks from all directions. The pause menu freezes gameplay and disables movement and attacks; the music continues. The keyboard layout remains the original prototype layout and needs further ergonomic testing.
+Players cannot attack while shielding. Shields currently block attacks from all directions. The pause menu freezes gameplay and disables movement and attacks; the music continues. Player 1 uses the revised T/Y action keys; the layout needs further ergonomic testing with two players.
 
 ## Open the Unity project
 

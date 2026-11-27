@@ -223,7 +223,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9955370e0575a8149896758163a36be1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  attackBinding: <Keyboard>/q
+  attackBinding: <Keyboard>/t
   damage: 10
   cooldown: 0.5
   attackRange: 0.8
