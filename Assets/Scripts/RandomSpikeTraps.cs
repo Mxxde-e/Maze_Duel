@@ -10,6 +10,9 @@ public class RandomSpikeTraps : MonoBehaviour
     private void Start()
     {
         var available = new List<Vector3>(candidatePositions);
+        var fixedTraps = UnityEngine.Object.FindObjectsByType<SpikeTrap>(FindObjectsSortMode.None);
+        available.RemoveAll(p => System.Array.Exists(fixedTraps,
+            trap => Vector3.Distance(p, trap.transform.position) < minimumSpacing));
         for (int i = 0; i < trapCount && available.Count > 0; i++)
         {
             int index = Random.Range(0, available.Count);

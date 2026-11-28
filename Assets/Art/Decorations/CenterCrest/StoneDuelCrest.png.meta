@@ -1,0 +1,782 @@
+fileFormatVersion: 2
+guid: f64a6ceeca883de42a4e96c2f531ee85
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -433394490276942721
+    second: StoneDuelCrest_0
+  - first:
+      213: 664362204621709833
+    second: StoneDuelCrest_1
+  - first:
+      213: -8595159284674272071
+    second: StoneDuelCrest_2
+  - first:
+      213: 1825143750818906952
+    second: StoneDuelCrest_3
+  - first:
+      213: -2713480003304758617
+    second: StoneDuelCrest_4
+  - first:
+      213: -2275545930809046835
+    second: StoneDuelCrest_5
+  - first:
+      213: -5520777256688852424
+    second: StoneDuelCrest_6
+  - first:
+      213: 1295742906080241775
+    second: StoneDuelCrest_7
+  - first:
+      213: 1038266537358869330
+    second: StoneDuelCrest_8
+  - first:
+      213: -5906390332482534268
+    second: StoneDuelCrest_9
+  - first:
+      213: -7407011075286236436
+    second: StoneDuelCrest_10
+  - first:
+      213: 2973954757484875413
+    second: StoneDuelCrest_11
+  - first:
+      213: 6127037575290456854
+    second: StoneDuelCrest_12
+  - first:
+      213: 6522882843579894753
+    second: StoneDuelCrest_13
+  - first:
+      213: 1579417514406690399
+    second: StoneDuelCrest_14
+  - first:
+      213: 1003003602232712112
+    second: StoneDuelCrest_15
+  - first:
+      213: 2945396821602872836
+    second: StoneDuelCrest_16
+  - first:
+      213: -3487188977855375401
+    second: StoneDuelCrest_17
+  - first:
+      213: -5022934504880439934
+    second: StoneDuelCrest_18
+  - first:
+      213: -1636050528963212057
+    second: StoneDuelCrest_19
+  - first:
+      213: 3640702260032031740
+    second: StoneDuelCrest_20
+  - first:
+      213: 1746399761203628845
+    second: StoneDuelCrest_21
+  - first:
+      213: 5861347050027950672
+    second: StoneDuelCrest_22
+  - first:
+      213: 4609840364596288802
+    second: StoneDuelCrest_23
+  - first:
+      213: -7851343739351600298
+    second: StoneDuelCrest_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 128
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: StoneDuelCrest_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1243
+        height: 1232
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c6e6fd1064cf9f0800000000000000
+      internalID: -433394490276942721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_1
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 1223
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9022ca8b7e9483900800000000000000
+      internalID: 664362204621709833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_2
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 1213
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b4e6117b2cd7b880800000000000000
+      internalID: -8595159284674272071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_3
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 1205
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 843c5934296345910800000000000000
+      internalID: 1825143750818906952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_4
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 1191
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a2e4e94058c75ad0800000000000000
+      internalID: -2713480003304758617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_5
+      rect:
+        serializedVersion: 2
+        x: 714
+        y: 1193
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc88a044803ab60e0800000000000000
+      internalID: -2275545930809046835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_6
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1199
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 832610bd5524263b0800000000000000
+      internalID: -5520777256688852424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_7
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1187
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f682525de476bf110800000000000000
+      internalID: 1295742906080241775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_8
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 1191
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253437d2ae9a86e00800000000000000
+      internalID: 1038266537358869330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_9
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 1177
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 484c3973949480ea0800000000000000
+      internalID: -5906390332482534268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_10
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 1000
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce20e2acba2053990800000000000000
+      internalID: -7407011075286236436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_11
+      rect:
+        serializedVersion: 2
+        x: 1234
+        y: 986
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59e08f1681c954920800000000000000
+      internalID: 2973954757484875413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_12
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 985
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61b88a8563c970550800000000000000
+      internalID: 6127037575290456854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_13
+      rect:
+        serializedVersion: 2
+        x: 1214
+        y: 819
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ebc113f26fe58a50800000000000000
+      internalID: 6522882843579894753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_14
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 757
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ebd3a7cd73be510800000000000000
+      internalID: 1579417514406690399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_15
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 724
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb948b46726bed00800000000000000
+      internalID: 1003003602232712112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_16
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 720
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40e243acdc620e820800000000000000
+      internalID: 2945396821602872836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_17
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 698
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d7d54eb9140b9fc0800000000000000
+      internalID: -3487188977855375401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_18
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 626
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28d7c823ea3fa4ab0800000000000000
+      internalID: -5022934504880439934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_19
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 449
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ecce8a46b49b49e0800000000000000
+      internalID: -1636050528963212057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_20
+      rect:
+        serializedVersion: 2
+        x: 1196
+        y: 428
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfbcb2e8a6f568230800000000000000
+      internalID: 3640702260032031740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_21
+      rect:
+        serializedVersion: 2
+        x: 1213
+        y: 355
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b8e5a74557c3810800000000000000
+      internalID: 1746399761203628845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_22
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 59
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05223365610b75150800000000000000
+      internalID: 5861347050027950672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_23
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 61
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22dd40b336179ff30800000000000000
+      internalID: 4609840364596288802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoneDuelCrest_24
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 47
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 653f57e977c6a0390800000000000000
+      internalID: -7851343739351600298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      StoneDuelCrest_0: -433394490276942721
+      StoneDuelCrest_1: 664362204621709833
+      StoneDuelCrest_10: -7407011075286236436
+      StoneDuelCrest_11: 2973954757484875413
+      StoneDuelCrest_12: 6127037575290456854
+      StoneDuelCrest_13: 6522882843579894753
+      StoneDuelCrest_14: 1579417514406690399
+      StoneDuelCrest_15: 1003003602232712112
+      StoneDuelCrest_16: 2945396821602872836
+      StoneDuelCrest_17: -3487188977855375401
+      StoneDuelCrest_18: -5022934504880439934
+      StoneDuelCrest_19: -1636050528963212057
+      StoneDuelCrest_2: -8595159284674272071
+      StoneDuelCrest_20: 3640702260032031740
+      StoneDuelCrest_21: 1746399761203628845
+      StoneDuelCrest_22: 5861347050027950672
+      StoneDuelCrest_23: 4609840364596288802
+      StoneDuelCrest_24: -7851343739351600298
+      StoneDuelCrest_3: 1825143750818906952
+      StoneDuelCrest_4: -2713480003304758617
+      StoneDuelCrest_5: -2275545930809046835
+      StoneDuelCrest_6: -5520777256688852424
+      StoneDuelCrest_7: 1295742906080241775
+      StoneDuelCrest_8: 1038266537358869330
+      StoneDuelCrest_9: -5906390332482534268
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

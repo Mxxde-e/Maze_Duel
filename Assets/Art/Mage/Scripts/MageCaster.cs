@@ -25,12 +25,14 @@ public class MageCaster : MonoBehaviour
     static readonly int CastHash = Animator.StringToHash("Cast");
 
     Animator animator;
+    KnightDirectionalVisual directional;
     Vector2 aim;
     float nextCastTime;
 
     void Awake()
     {
         animator = GetComponent<Animator>();
+        directional = GetComponent<KnightDirectionalVisual>();
         aim = defaultAim.normalized;
     }
 
@@ -44,7 +46,8 @@ public class MageCaster : MonoBehaviour
         nextCastTime = Time.time + cooldown;
 
         if (direction.sqrMagnitude > 0.0001f) aim = direction.normalized;
-        animator.SetTrigger(CastHash);
+        if (directional != null) directional.PlayCast(aim);
+        else animator.SetTrigger(CastHash);
         return true;
     }
 
