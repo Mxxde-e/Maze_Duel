@@ -67,6 +67,8 @@ public class PlayerAttack : MonoBehaviour
             if (targetVisuals != null && targetVisuals.IsShielding) continue;
 
             target.TakeDamage(damage);
+            if (!target.IsDefeated)
+                target.GetComponent<PlayerMovement>()?.ApplyKnockback((Vector2)target.transform.position - origin);
             Debug.Log($"{name} hit {target.name}: {target.CurrentHealth}/{target.MaxHealth}");
         }
     }

@@ -26,12 +26,15 @@ public class Fireball : MonoBehaviour
     Collider2D col;
     Animator animator;
     bool exploded;
+    Vector2 travelDirection;
+    MazeRoundManager round;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         col = GetComponent<Collider2D>();
         animator = GetComponent<Animator>();
+        round = UnityEngine.Object.FindAnyObjectByType<MazeRoundManager>();
     }
 
     /// <param name="direction">Which way to fly.</param>
@@ -44,13 +47,15 @@ public class Fireball : MonoBehaviour
                 Physics2D.IgnoreCollision(col, c);
         }
 
-        rb.linearVelocity = direction.normalized * speed;
+        travelDirection = direction.normalized;
+        rb.linearVelocity = travelDirection * speed;
         Invoke(nameof(Explode), lifetime);
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
         if (exploded) return;
+        if (round != null && !round.IsMatchRunning) { Explode(); return; }
 
         Health target = other.GetComponentInParent<Health>();
 
@@ -62,7 +67,11 @@ public class Fireball : MonoBehaviour
             // A raised shield blocks the fireball, the same way it blocks the sword.
             KnightVisualInput shield = target.GetComponentInChildren<KnightVisualInput>();
             bool blocked = shield != null && shield.IsShielding;
-            if (!blocked) target.TakeDamage(damage);
+            if (!blocked)
+            {
+                target.TakeDamage(damage);
+                if (!target.IsDefeated) target.GetComponent<PlayerMovement>()?.ApplyKnockback(travelDirection, 4f, 0.16f);
+            }
         }
 
         Explode();

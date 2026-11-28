@@ -32,6 +32,7 @@ public class MazeRoundManager : MonoBehaviour
     [SerializeField] private Button quitButton;
 
     public bool IsPaused { get; private set; }
+    public bool IsMatchRunning => matchStarted && !roundOver && !IsPaused;
     private float previousTimeScale = 1f;
 
     private static string playerOneName = "Player 1";
