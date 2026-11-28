@@ -1,68 +1,121 @@
 # Maze Duel
 
-A 2D top-down sword-fighting game built in Unity with C#. Two players share one keyboard, navigate a stone maze, and fight until one player's health reaches zero.
+A local two-player dungeon arena game built with **Unity and C#**. Share a keyboard, choose your fighters, and battle through stone mazes filled with spike traps. Reduce your opponent's health to zero to win the round.
 
-## Current playable features
+![Maze Duel gameplay with sword slashes and shield effects](Documentation/Screenshots/gameplay.png)
 
-- Independent movement, sword attacks, and shield blocking for two players.
-- Each player can choose Knight (balanced sword and shield), Mage (ranged fireballs, no shield), or Heavy (slower, stronger melee and shield).
-- Four-direction idle, walking and combat poses for Knight, Heavy and Mage, with six-frame walk cycles and fireball sounds.
-- Health bars, winner portraits, and a Play Again button.
-- Optional player names shown beside health bars and on the winner screen.
-- Escape-key pause menu with Resume, Restart, Quit, and fighter-specific controls.
-- Background music.
-- Four spike traps placed randomly each round on clear floor cells away from starting positions.
-- Short physics-based knockback on unblocked sword and fireball hits.
+## Features
 
-This version is local multiplayer: both players use the same computer and keyboard. Online multiplayer is not implemented.
+- **Three fighters:** Knight, Mage, and Heavy, each with different health, movement speed, and attacks.
+- **Three arenas:** Stone Crypt, Four Pillars, and Split Keep, with manual selection or a Random option.
+- **Combat feedback:** animated sword crescents, glowing shields, block flashes, hit sparks, hurt sounds, red damage flashes, camera shake, and knockback.
+- **Dungeon environments:** a central crest, 14 spike traps per arena, torches, stone framing, and decorative props.
+- **Player setup:** optional custom names, fighter previews, and controls that match the selected fighter.
+- **Round flow:** health bars, winner portraits, rematches, arena changes, and a pause menu with Resume, Restart, and Main Menu.
+- **Pixel-art presentation:** four-direction character animations, pixel-style headings, and background music.
+
+The game is a playable prototype in active development. Multiplayer currently uses one computer and one keyboard.
+
+## Screenshots
+
+| Fighter and arena selection | Round results |
+| --- | --- |
+| ![Main menu with fighter selection, player names, and four arena choices](Documentation/Screenshots/main-menu.png) | ![Winner screen with Play Again and Change Arena buttons](Documentation/Screenshots/round-over.png) |
 
 ## How to play
 
-1. Choose Knight, Mage, or Heavy for each player. Enter names, or leave them blank to use Player 1 and Player 2. Names are limited to 16 characters.
-2. Click **Start Match**. Movement and attacks are disabled while entering names.
-3. Reduce the opponent's health to zero to win.
-4. Click **Play Again** (or **Restart** while paused) to restart with the same names and fighters, full health, and the saved starting positions.
+1. Choose **Knight**, **Mage**, or **Heavy** for each player.
+2. Enter player names, or leave the fields blank for **Player 1** and **Player 2**. Names support up to 16 characters.
+3. Select an arena or choose **Random**, then click **Start Match**.
+4. Use the maze for cover, avoid the trap warnings, and defeat the other player.
+5. After the round, choose **Play Again** for a rematch or **Change Arena** to return to the setup menu.
+
+### Controls
 
 | Action | Player 1 | Player 2 |
-|---|---|---|
-| Move | WASD | Arrow keys |
-| Sword attack / cast fireball | T | Comma (,) |
-| Shield (Knight only) | Y | Period (.) |
-| Pause / resume | Escape (shared) | Escape (shared) |
+| --- | --- | --- |
+| Move | W / A / S / D | Arrow keys |
+| Sword attack / cast fireball | T | Comma ( , ) |
+| Hold shield â€” Knight and Heavy | Y | Period ( . ) |
+| Pause / resume | Escape | Escape |
 
-Knights cannot attack while shielding. Their shields block swords and fireballs from all directions. Mages have ranged attacks but no shield. Knight sword hits deal 10 damage; Heavy hits deal 20 with a longer cooldown. Fireballs deal 15, with a 0.8-second casting cooldown. Knight has 100 HP, Mage 80 HP, and Heavy 150 HP. The pause menu freezes gameplay and disables movement and attacks; the music continues. Quit closes a built game or stops Play mode in Unity. The controls still need ergonomic testing with two players.
+Knight and Heavy shields block sword attacks and fireballs, and prevent attacks while held. Mages use ranged fireballs and do not have shields. Shields do not protect against spike traps.
 
-## Spike traps and knockback
+### Fighters
 
-Trap plates flash amber for 1.25 seconds before raising their spikes for 0.65 seconds. Each activation deals 12 damage to either player at most once. Shields do not block floor hazards. Traps retract for a random cooldown, freeze while paused, stop dealing damage after the round ends, and are placed again when restarting.
+| Fighter | Health | Play style |
+| --- | --- | --- |
+| Knight | 100 HP | Balanced movement, sword attacks, and shield blocking. |
+| Mage | 80 HP | Ranged fireballs, with no shield. |
+| Heavy | 150 HP | Slower movement, stronger melee attacks, a longer attack cooldown, and shield blocking. |
 
-Unblocked sword and fireball hits briefly push the opponent away. Walls stop the push; normal movement resumes afterward. Blocking prevents both weapon damage and knockback.
+### Arenas and hazards
 
-## Open the Unity project
+| Arena | Layout |
+| --- | --- |
+| Stone Crypt | The original maze, with twisting lanes and close combat. |
+| Four Pillars | A more open center, four bastions, and broad flanking routes. |
+| Split Keep | Offset strongholds and winding routes around the center. |
 
-1. Clone the repository.
-2. Install **Unity Editor 6000.6.2f1** through Unity Hub.
-3. Add the cloned project folder in Unity Hub and open it.
-4. Wait for assets to import, then open `Assets/Scenes/MainMaze.unity`.
-5. Press Play.
+Every arena includes the central crest and **14 individually placed spike traps**. Trap locations stay fixed within each map; their activation timing varies. Amber warnings appear before the spikes rise. Each activation deals **12 damage** to a player at most once.
 
-## Windows build
+**Random** selects an arena when each round starts, including after a rematch or restart. The same arena can be selected again.
 
-The local Windows build is placed in `Builds/Windows/`. Run `MazeDuel.exe` from that folder. Keep all accompanying folders and DLLs together when sharing it. Builds are excluded from Git; they do not appear automatically when someone clones the repository.
+### Pause and rematches
 
-## Planned / not implemented in this version
+- **Resume** continues the current match.
+- **Restart** resets the round with the same fighters and player names. A fixed arena stays selected; Random makes a fresh selection.
+- **Main Menu** leaves the match and returns to fighter and arena selection without closing the game.
+- **Play Again** starts another round with full health and reset spawn positions.
 
-Chest spawning and power-up collection, map rotation, dash, ranged pickups, and stamina-based attacks remain development ideas. A chest sprite or an unused stamina script does not mean its gameplay system is complete. Teammates may have newer work on separate branches or devices; integrate and test it before updating this list.
+Pausing freezes gameplay while the background music continues. In the Unity Editor, use the **Stop** square to end Play mode.
 
-## Credits
+## Run the project
 
-- Dungeon artwork: [Lowbit Lab - Stone Crypt free sample](https://lowbitlab.itch.io/pixel-dungeon-tileset).
-- Knight artwork and animations: project team contribution.
-- Music: [Chiptune Battle Music by pmiller](https://opengameart.org/content/chiptune-battle-music), listed as CC0.
-- Title font: [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P).
-- UI text uses TextMesh Pro and its supplied font resources.
+**Required Unity Editor:** `6000.6.2f1` (Unity 6.6).
 
-Third-party assets retain their original licenses. The dungeon license's restrictions on raw-file redistribution must be resolved before publishing an editable source repository; no blanket open-source license is granted for third-party assets.
+1. Clone this repository:
 
+   ```bash
+   git clone https://github.com/Mxxde-e/Maze_Duel.git
+   ```
 
+2. Install the matching Editor version through **Unity Hub**.
+3. Add the cloned project folder to Unity Hub and open it.
+4. Allow Unity to restore packages and import assets.
+5. Open `Assets/Scenes/MainMaze.unity` and press **Play**.
+6. Click the **Game** view before using the keyboard controls.
 
+The project uses the **Universal Render Pipeline**, **2D Tilemaps**, **Input System**, and **TextMesh Pro**. Dependencies are declared in `Packages/manifest.json`.
+
+## Build
+
+Use Unity's **Build Profiles** window to create a Windows build with `Assets/Scenes/MainMaze.unity` included. A suitable output folder is `Builds/Windows/`.
+
+Run the generated executable and keep its accompanying data folders and DLLs together when sharing the build. Build output is excluded from Git, so cloning this repository provides the source project rather than a playable executable. Create a fresh build to include the latest changes.
+
+## Project structure
+
+```text
+Assets/
+  Art/             Character sprites, dungeon artwork, and visual effects
+  Audio/           Music and sound effects
+  Scenes/          MainMaze and project scenes
+  Scripts/         Combat, movement, health, traps, map selection, and round flow
+  Tiles/           Tile assets used by the arenas
+  UI/              Fonts and UI resources
+Documentation/     Screenshots and project notes
+Packages/          Unity package dependencies
+ProjectSettings/   Unity project configuration
+```
+
+The three arenas are grouped under **ArenaMaps** in `MainMaze`. Only the selected arena is active during play.
+
+## Credits and asset licenses
+
+- Dungeon tiles: [Lowbit Lab â€” Stone Crypt free sample](https://lowbitlab.itch.io/pixel-dungeon-tileset).
+- Music: [Chiptune Battle Music by pmiller](https://opengameart.org/content/chiptune-battle-music).
+- Pixel font: [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P).
+- UI text rendering: TextMesh Pro and its supplied font resources.
+
+Third-party assets retain their original licenses. The dungeon asset license restricts redistribution of the raw assets as an asset pack, tileset, or template; see [the included license](Assets/Art/Dungeon/LowbitLab-LICENSE.txt). No blanket open-source license is granted for third-party assets.
