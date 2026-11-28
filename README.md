@@ -36,7 +36,7 @@ The game is a playable prototype in active development. Multiplayer currently us
 | --- | --- | --- |
 | Move | W / A / S / D | Arrow keys |
 | Sword attack / cast fireball | T | Comma ( , ) |
-| Hold shield â€” Knight and Heavy | Y | Period ( . ) |
+| Hold shield (Knight and Heavy) | Y | Period ( . ) |
 | Pause / resume | Escape | Escape |
 
 Knight and Heavy shields block sword attacks and fireballs, and prevent attacks while held. Mages use ranged fireballs and do not have shields. Shields do not protect against spike traps.
@@ -113,7 +113,7 @@ The three arenas are grouped under **ArenaMaps** in `MainMaze`. Only the selecte
 
 ## Credits and asset licenses
 
-- Dungeon tiles: [Lowbit Lab â€” Stone Crypt free sample](https://lowbitlab.itch.io/pixel-dungeon-tileset).
+- Dungeon tiles: [Lowbit Lab - Stone Crypt free sample](https://lowbitlab.itch.io/pixel-dungeon-tileset).
 - Music: [Chiptune Battle Music by pmiller](https://opengameart.org/content/chiptune-battle-music).
 - Pixel font: [Press Start 2P](https://fonts.google.com/specimen/Press+Start+2P).
 - UI text rendering: TextMesh Pro and its supplied font resources.
