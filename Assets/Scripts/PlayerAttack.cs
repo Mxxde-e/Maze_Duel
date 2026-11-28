@@ -27,12 +27,14 @@ public class PlayerAttack : MonoBehaviour
     private PlayerMovement movement;
     private Health health;
     private KnightVisualInput visuals;
+    private FighterCombatVfx combatVfx;
     private float nextAttackTime;
 
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
         health = GetComponent<Health>();
+        combatVfx = GetComponent<FighterCombatVfx>();
         visuals = GetComponentInChildren<KnightVisualInput>();
         attackAction = new InputAction("Attack", InputActionType.Button, attackBinding);
     }
@@ -51,6 +53,7 @@ public class PlayerAttack : MonoBehaviour
         if (!AttackEnabled || health.IsDefeated || Time.time < nextAttackTime || (visuals != null && visuals.IsShielding)) return;
         nextAttackTime = Time.time + cooldown;
         if (visuals != null) visuals.PlaySwing();
+        if (combatVfx != null) combatVfx.PlaySwing(movement.FacingDirection, attackRange + attackRadius);
 
         Vector2 origin = transform.position;
         Vector2 center = origin + movement.FacingDirection * attackRange;
@@ -64,7 +67,11 @@ public class PlayerAttack : MonoBehaviour
             if (!alreadyHit.Add(target)) continue;                                   // one swing hits once
             if (WallBetween(origin, target.transform.position)) continue;            // no hitting through walls
             var targetVisuals = target.GetComponentInChildren<KnightVisualInput>();
-            if (targetVisuals != null && targetVisuals.IsShielding) continue;
+            if (targetVisuals != null && targetVisuals.IsShielding)
+            {
+                target.GetComponent<FighterCombatVfx>()?.PlayBlock((Vector2)target.transform.position - origin);
+                continue;
+            }
 
             int previousHealth = target.CurrentHealth;
             target.TakeDamage(damage);

@@ -67,6 +67,8 @@ public class Fireball : MonoBehaviour
             // A raised shield blocks the fireball, the same way it blocks the sword.
             KnightVisualInput shield = target.GetComponentInChildren<KnightVisualInput>();
             bool blocked = shield != null && shield.IsShielding;
+            if (blocked)
+                target.GetComponent<FighterCombatVfx>()?.PlayBlock(travelDirection);
             if (!blocked)
             {
                 int previousHealth = target.CurrentHealth;

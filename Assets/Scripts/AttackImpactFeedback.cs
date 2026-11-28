@@ -7,7 +7,7 @@ public sealed class AttackImpactFeedback : MonoBehaviour
 {
     [SerializeField] private Shader sparkShader;
     [Header("Hit sparks")]
-    [SerializeField, Range(4, 12)] private int sparksPerHit = 8;
+    [SerializeField, Range(4, 20)] private int sparksPerHit = 8;
     [SerializeField, Range(.1f, .6f)] private float sparkLifetime = .28f;
     [SerializeField] private Color swordColor = new Color(1f, .76f, .3f);
     [SerializeField] private Color fireballColor = new Color(1f, .39f, .12f);
@@ -15,7 +15,7 @@ public sealed class AttackImpactFeedback : MonoBehaviour
     [SerializeField, Range(0f, .15f)] private float shakeDistance = .055f;
     [SerializeField, Range(.05f, .3f)] private float shakeDuration = .13f;
 
-    private const int PoolSize = 48;
+    private const int PoolSize = 96;
     private sealed class Spark
     {
         public SpriteRenderer renderer;
@@ -83,9 +83,9 @@ public sealed class AttackImpactFeedback : MonoBehaviour
             float angle = heading + i * Mathf.PI * 2f / sparksPerHit;
             spark.age = 0f;
             spark.position = new Vector3(contact.x, contact.y, 0f);
-            spark.velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (1.4f + (i % 3) * .45f);
+            spark.velocity = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * (2.8f + (i % 3) * .6f);
             spark.color = i % 3 == 0 ? new Color(1f, .92f, .67f) : accent;
-            spark.size = i % 2 == 0 ? .105f : .075f;
+            spark.size = i % 2 == 0 ? .19f : .135f;
             spark.renderer.transform.SetPositionAndRotation(spark.position, Quaternion.Euler(0, 0, angle * Mathf.Rad2Deg));
             spark.renderer.transform.localScale = new Vector3(spark.size * 1.8f, spark.size, 1f);
             spark.renderer.color = spark.color;

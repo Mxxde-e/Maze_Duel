@@ -7426,6 +7426,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 515516866746641542, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1021307324}
+    - targetCorrespondingSourceObject: {fileID: 515516866746641542, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1021307330}
   m_SourcePrefab: {fileID: 100100000, guid: ca4eefc75635543d5b96d71949ba2e07, type: 3}
 --- !u!4 &223931511 stripped
 Transform:
@@ -14086,11 +14089,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackImpactFeedback
   sparkShader: {fileID: 4800000, guid: 13c02b14c4d048fa9653293d54f6e0e1, type: 3}
-  sparksPerHit: 8
-  sparkLifetime: 0.28
+  sparksPerHit: 16
+  sparkLifetime: 0.34
   swordColor: {r: 1, g: 0.76, b: 0.3, a: 1}
   fireballColor: {r: 1, g: 0.39, b: 0.12, a: 1}
-  shakeDistance: 0.055
+  shakeDistance: 0.07
   shakeDuration: 0.13
 --- !u!1 &521827211
 GameObject:
@@ -28840,6 +28843,24 @@ MonoBehaviour:
     meleeCooldown: 1
     meleeRange: 1
     meleeRadius: 0.65
+--- !u!114 &1021307330
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 223931513}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45725af86c6d8a349b059ebec08a2f61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FighterCombatVfx
+  effectMaterial: {fileID: 2100000, guid: 13f3c777f2f6b8b4480624b15629ac20, type: 2}
+  slashDuration: 0.34
+  slashScale: 1.12
+  shieldHeight: 0.78
+  slashColor: {r: 0.26, g: 0.65, b: 1, a: 1}
+  shieldColor: {r: 1, g: 0.64, b: 0.13, a: 1}
 --- !u!1 &1023877280
 GameObject:
   m_ObjectHideFlags: 0
@@ -44173,6 +44194,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 515516866746641542, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1891847036}
+    - targetCorrespondingSourceObject: {fileID: 515516866746641542, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1891847041}
   m_SourcePrefab: {fileID: 100100000, guid: 7f76ef25e4eed4806a73b75e1754e53b, type: 3}
 --- !u!4 &1558349825 stripped
 Transform:
@@ -49356,6 +49380,24 @@ MonoBehaviour:
   flashDuration: 1
   hurtSound: {fileID: 8300000, guid: c9fac25134a44448e9ff4713d43670cd, type: 3}
   hurtVolume: 1
+--- !u!114 &1891847041
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1558349827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 45725af86c6d8a349b059ebec08a2f61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FighterCombatVfx
+  effectMaterial: {fileID: 2100000, guid: 13f3c777f2f6b8b4480624b15629ac20, type: 2}
+  slashDuration: 0.34
+  slashScale: 1.12
+  shieldHeight: 0.78
+  slashColor: {r: 0.26, g: 0.65, b: 1, a: 1}
+  shieldColor: {r: 1, g: 0.64, b: 0.13, a: 1}
 --- !u!1 &1902845939
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,6 +15,7 @@ public class KnightVisualInput : MonoBehaviour
     private SpriteRenderer sprite;
     private PlayerMovement movement;
     private KnightDirectionalVisual directional;
+    private FighterCombatVfx combatVfx;
     public bool IsShielding
     {
         get
@@ -37,7 +38,13 @@ public class KnightVisualInput : MonoBehaviour
         knight = GetComponent<KnightAnimator>();
         sprite = GetComponent<SpriteRenderer>();
         movement = GetComponentInParent<PlayerMovement>();
+        combatVfx = GetComponentInParent<FighterCombatVfx>();
         directional = GetComponent<KnightDirectionalVisual>();
+    }
+
+    private void OnDisable()
+    {
+        if (combatVfx != null) combatVfx.SetShield(false, Vector2.down);
     }
 
     private void Update()
@@ -47,6 +54,7 @@ public class KnightVisualInput : MonoBehaviour
         bool enabled = movement == null || movement.MovementEnabled;
         bool shield = enabled && IsShielding;
         knight.SetShield(shield);
+        if (combatVfx != null && movement != null) combatVfx.SetShield(shield, movement.FacingDirection);
         if (directional == null && movement != null && Mathf.Abs(movement.FacingDirection.x) > 0.1f)
             sprite.flipX = (movement.FacingDirection.x > 0f) != artworkFacesRight;
     }
