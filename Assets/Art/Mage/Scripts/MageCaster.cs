@@ -61,7 +61,7 @@ public class MageCaster : MonoBehaviour
         float angle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;   // the fireball sprite is drawn facing right
         GameObject go = Instantiate(fireballPrefab, pos, Quaternion.Euler(0f, 0f, angle));
 
-        if (castSound != null) AudioSource.PlayClipAtPoint(castSound, pos, castVolume);
+        Sfx.Play(castSound, castVolume);
 
         // The shooter is whichever object holds the Health script, so a collider on the player root is ignored too.
         Health health = GetComponentInParent<Health>();

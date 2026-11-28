@@ -15,6 +15,10 @@ public class PlayerMovement : MonoBehaviour
     public Vector2 FacingDirection { get; private set; }
     public bool MovementEnabled { get; private set; } = true;
 
+    // NEW: FighterLoadout reads and sets the speed (heavy is slower, etc.)
+    public float MoveSpeed => moveSpeed;
+    public void SetMoveSpeed(float speed) { moveSpeed = speed; }
+
     private Rigidbody2D rb;
     private Vector2 moveInput;
 

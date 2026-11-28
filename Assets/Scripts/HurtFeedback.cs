@@ -19,6 +19,7 @@ public class HurtFeedback : MonoBehaviour
 
     private Health health;
     private int lastHealth;
+    private int lastMax;
     private SpriteRenderer[] renderers;
     private Color[] originalColors;
     private Coroutine flashRoutine;
@@ -32,6 +33,7 @@ public class HurtFeedback : MonoBehaviour
     private void Start()
     {
         lastHealth = health.CurrentHealth;
+        lastMax = health.MaxHealth;
         health.onHealthChanged.AddListener(OnHealthChanged);
     }
 
@@ -52,11 +54,13 @@ public class HurtFeedback : MonoBehaviour
 
     private void OnHealthChanged(int current, int max)
     {
-        bool tookDamage = current < lastHealth;
+        // A change of max health means a different fighter was picked (not damage), so just resync.
+        bool tookDamage = max == lastMax && current < lastHealth;
         lastHealth = current;   // also tracks ResetHealth, which raises it
+        lastMax = max;
         if (!tookDamage) return;
 
-        if (hurtSound != null) AudioSource.PlayClipAtPoint(hurtSound, transform.position, hurtVolume);
+        Sfx.Play(hurtSound, hurtVolume);
 
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         else CaptureColors();   // only remember the real colours when no flash is already running

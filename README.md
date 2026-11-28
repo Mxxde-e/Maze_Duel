@@ -5,7 +5,7 @@ A 2D top-down sword-fighting game built in Unity with C#. Two players share one 
 ## Current playable features
 
 - Independent movement, sword attacks, and shield blocking for two players.
-- Each player can choose Knight (sword and shield) or Mage (fireballs, no shield).
+- Each player can choose Knight (balanced sword and shield), Mage (ranged fireballs, no shield), or Heavy (slower, stronger melee and shield).
 - Knight attack/shield animations and mage casting animations with fireball sounds.
 - Health bars, winner portraits, and a Play Again button.
 - Optional player names shown beside health bars and on the winner screen.
@@ -16,7 +16,7 @@ This version is local multiplayer: both players use the same computer and keyboa
 
 ## How to play
 
-1. Choose Knight or Mage for each player. Enter names, or leave them blank to use Player 1 and Player 2. Names are limited to 16 characters.
+1. Choose Knight, Mage, or Heavy for each player. Enter names, or leave them blank to use Player 1 and Player 2. Names are limited to 16 characters.
 2. Click **Start Match**. Movement and attacks are disabled while entering names.
 3. Reduce the opponent's health to zero to win.
 4. Click **Play Again** (or **Restart** while paused) to restart with the same names and fighters, full health, and the saved starting positions.
@@ -28,7 +28,7 @@ This version is local multiplayer: both players use the same computer and keyboa
 | Shield (Knight only) | Y | Period (.) |
 | Pause / resume | Escape (shared) | Escape (shared) |
 
-Knights cannot attack while shielding. Their shields block swords and fireballs from all directions. Mages have ranged attacks but no shield. Sword hits deal 10 damage; fireballs deal 15, with a 0.8-second casting cooldown. The pause menu freezes gameplay and disables movement and attacks; the music continues. Quit closes a built game or stops Play mode in Unity. The controls still need ergonomic testing with two players.
+Knights cannot attack while shielding. Their shields block swords and fireballs from all directions. Mages have ranged attacks but no shield. Knight sword hits deal 10 damage; Heavy hits deal 20 with a longer cooldown. Fireballs deal 15, with a 0.8-second casting cooldown. Knight has 100 HP, Mage 80 HP, and Heavy 150 HP. The pause menu freezes gameplay and disables movement and attacks; the music continues. Quit closes a built game or stops Play mode in Unity. The controls still need ergonomic testing with two players.
 
 ## Open the Unity project
 
@@ -55,3 +55,4 @@ Chest spawning and power-up collection, map rotation, hazards, dash, selectable 
 - UI text uses TextMesh Pro and its supplied font resources.
 
 Third-party assets retain their original licenses. The dungeon license's restrictions on raw-file redistribution must be resolved before publishing an editable source repository; no blanket open-source license is granted for third-party assets.
+

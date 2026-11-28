@@ -76,7 +76,7 @@ public class Fireball : MonoBehaviour
 
         rb.linearVelocity = Vector2.zero;
         col.enabled = false;
-        if (hitSound != null) AudioSource.PlayClipAtPoint(hitSound, transform.position, hitVolume);
+        Sfx.Play(hitSound, hitVolume);
         if (animator != null) animator.SetTrigger(ExplodeHash);
         Destroy(gameObject, explodeTime);
     }
