@@ -6,6 +6,11 @@ public class KnightVisualInput : MonoBehaviour
 {
     public bool playerOne;
     public bool artworkFacesRight;
+
+    [Header("Sound (optional)")]
+    public AudioClip swingSound;
+    [Range(0f, 1f)] public float swingVolume = 0.8f;
+
     private KnightAnimator knight;
     private SpriteRenderer sprite;
     private PlayerMovement movement;
@@ -19,7 +24,12 @@ public class KnightVisualInput : MonoBehaviour
         }
     }
 
-    public void PlaySwing() { if (knight != null) knight.Swing(); }
+    // PlayerAttack calls this once per real swing (after the cooldown / enabled checks), so the sound fires then too.
+    public void PlaySwing()
+    {
+        if (knight != null) knight.Swing();
+        Sfx.Play(swingSound, swingVolume);
+    }
 
     private void Awake()
     {

@@ -56,7 +56,7 @@ public class HurtFeedback : MonoBehaviour
         lastHealth = current;   // also tracks ResetHealth, which raises it
         if (!tookDamage) return;
 
-        if (hurtSound != null) AudioSource.PlayClipAtPoint(hurtSound, transform.position, hurtVolume);
+        Sfx.Play(hurtSound, hurtVolume);
 
         if (flashRoutine != null) StopCoroutine(flashRoutine);
         else CaptureColors();   // only remember the real colours when no flash is already running
