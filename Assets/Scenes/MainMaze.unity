@@ -10224,7 +10224,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HurtFeedback
   flashColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   flashDuration: 0.5
-  hurtSound: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: c9fac25134a44448e9ff4713d43670cd, type: 3}
   hurtVolume: 1
 --- !u!1 &1023877280
 GameObject:
@@ -16610,7 +16610,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HurtFeedback
   flashColor: {r: 1, g: 0.25, b: 0.25, a: 1}
   flashDuration: 0.5
-  hurtSound: {fileID: 0}
+  hurtSound: {fileID: 8300000, guid: c9fac25134a44448e9ff4713d43670cd, type: 3}
   hurtVolume: 1
 --- !u!1 &1902845939
 GameObject:
