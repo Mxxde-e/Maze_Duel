@@ -66,7 +66,13 @@ public class PlayerAttack : MonoBehaviour
             var targetVisuals = target.GetComponentInChildren<KnightVisualInput>();
             if (targetVisuals != null && targetVisuals.IsShielding) continue;
 
+            int previousHealth = target.CurrentHealth;
             target.TakeDamage(damage);
+            if (target.CurrentHealth < previousHealth)
+            {
+                Vector2 direction = ((Vector2)target.transform.position - origin).normalized;
+                AttackImpactFeedback.Play((Vector2)target.transform.position - direction * .18f, direction);
+            }
             if (!target.IsDefeated)
                 target.GetComponent<PlayerMovement>()?.ApplyKnockback((Vector2)target.transform.position - origin);
             Debug.Log($"{name} hit {target.name}: {target.CurrentHealth}/{target.MaxHealth}");

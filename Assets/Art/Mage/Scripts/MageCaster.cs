@@ -14,6 +14,8 @@ public class MageCaster : MonoBehaviour
     [Header("Where the staff orb is at the release frame (relative to the feet)")]
     public float muzzleForward = 0.8f;
     public float muzzleHeight = 1.03f;
+    [Tooltip("Compensates for visual positioning without shifting the projectile collision origin.")]
+    public Vector2 visualOriginOffset;
 
     [Header("Timing")]
     public float cooldown = 0.8f;
@@ -60,7 +62,7 @@ public class MageCaster : MonoBehaviour
             return;
         }
 
-        Vector3 pos = transform.position + new Vector3(aim.x * muzzleForward, muzzleHeight + aim.y * muzzleForward, 0f);
+        Vector3 pos = transform.position + new Vector3(aim.x * muzzleForward + visualOriginOffset.x, muzzleHeight + aim.y * muzzleForward + visualOriginOffset.y, 0f);
         float angle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;   // the fireball sprite is drawn facing right
         GameObject go = Instantiate(fireballPrefab, pos, Quaternion.Euler(0f, 0f, angle));
 

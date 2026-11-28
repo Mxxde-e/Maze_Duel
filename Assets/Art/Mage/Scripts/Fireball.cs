@@ -69,7 +69,10 @@ public class Fireball : MonoBehaviour
             bool blocked = shield != null && shield.IsShielding;
             if (!blocked)
             {
+                int previousHealth = target.CurrentHealth;
                 target.TakeDamage(damage);
+                if (target.CurrentHealth < previousHealth)
+                    AttackImpactFeedback.Play((Vector2)target.transform.position - travelDirection * .18f, travelDirection, true);
                 if (!target.IsDefeated) target.GetComponent<PlayerMovement>()?.ApplyKnockback(travelDirection, 4f, 0.16f);
             }
         }
