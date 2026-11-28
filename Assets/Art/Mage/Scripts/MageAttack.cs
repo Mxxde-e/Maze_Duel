@@ -25,7 +25,7 @@ public class MageAttack : MonoBehaviour
     {
         movement = GetComponent<PlayerMovement>();
         health = GetComponent<Health>();
-        caster = GetComponentInChildren<MageCaster>();
+        caster = GetComponentInChildren<MageCaster>(true);
         attackAction = new InputAction("Attack", InputActionType.Button, attackBinding);
     }
 
@@ -34,11 +34,16 @@ public class MageAttack : MonoBehaviour
 
     private void Update()
     {
-        if (!attackAction.WasPressedThisFrame()) return;
-        if (!AttackEnabled || health.IsDefeated || caster == null) return;
-
-        caster.Cast(movement.FacingDirection);
+        if (attackAction.WasPressedThisFrame()) TryAttack();
     }
+
+    public bool TryAttack()
+    {
+        if (!AttackEnabled || health.IsDefeated || caster == null) return false;
+        return caster.Cast(movement.FacingDirection);
+    }
+
+    private void OnDestroy() => attackAction?.Dispose();
 
     // The round manager calls this
     public void SetAttackEnabled(bool canAttack)

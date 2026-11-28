@@ -5,29 +5,30 @@ A 2D top-down sword-fighting game built in Unity with C#. Two players share one 
 ## Current playable features
 
 - Independent movement, sword attacks, and shield blocking for two players.
-- Knight sprites and attack/shield animations.
+- Each player can choose Knight (sword and shield) or Mage (fireballs, no shield).
+- Knight attack/shield animations and mage casting animations with fireball sounds.
 - Health bars, winner portraits, and a Play Again button.
 - Optional player names shown beside health bars and on the winner screen.
-- Escape-key pause menu with Resume and a controls reference.
+- Escape-key pause menu with Resume, Restart, Quit, and fighter-specific controls.
 - Background music.
 
 This version is local multiplayer: both players use the same computer and keyboard. Online multiplayer is not implemented.
 
 ## How to play
 
-1. Enter player names on the setup screen, or leave them blank to use Player 1 and Player 2. Names are limited to 16 characters.
+1. Choose Knight or Mage for each player. Enter names, or leave them blank to use Player 1 and Player 2. Names are limited to 16 characters.
 2. Click **Start Match**. Movement and attacks are disabled while entering names.
 3. Reduce the opponent's health to zero to win.
-4. Click **Play Again** to restart the round with the same names, full health, and the saved starting positions.
+4. Click **Play Again** (or **Restart** while paused) to restart with the same names and fighters, full health, and the saved starting positions.
 
 | Action | Player 1 | Player 2 |
 |---|---|---|
 | Move | WASD | Arrow keys |
-| Attack | T | Comma (,) |
-| Shield | Y | Period (.) |
+| Sword attack / cast fireball | T | Comma (,) |
+| Shield (Knight only) | Y | Period (.) |
 | Pause / resume | Escape (shared) | Escape (shared) |
 
-Players cannot attack while shielding. Shields currently block attacks from all directions. The pause menu freezes gameplay and disables movement and attacks; the music continues. Player 1 uses the revised T/Y action keys; the layout needs further ergonomic testing with two players.
+Knights cannot attack while shielding. Their shields block swords and fireballs from all directions. Mages have ranged attacks but no shield. Sword hits deal 10 damage; fireballs deal 15, with a 0.8-second casting cooldown. The pause menu freezes gameplay and disables movement and attacks; the music continues. Quit closes a built game or stops Play mode in Unity. The controls still need ergonomic testing with two players.
 
 ## Open the Unity project
 

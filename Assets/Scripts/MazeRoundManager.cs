@@ -140,6 +140,8 @@ public class MazeRoundManager : MonoBehaviour
 
     private void BeginMatch()
     {
+        var selection = GetComponent<FighterSelection>();
+        if (selection != null) selection.LockChoices();
         matchStarted = true;
         if (playerOneNameInput != null) playerOneNameInput.DeactivateInputField();
         if (playerTwoNameInput != null) playerTwoNameInput.DeactivateInputField();
@@ -191,6 +193,8 @@ public class MazeRoundManager : MonoBehaviour
         winnerText.text = (winner == 1 ? playerOneName : playerTwoName) + " WINS!";
         winnerText.color = winner == 1 ? new Color(0.35f, 0.72f, 1f) : new Color(1f, 0.39f, 0.38f);
         winnerPortrait.sprite = winner == 1 ? playerOnePortrait : playerTwoPortrait;
+        var selection = GetComponent<FighterSelection>();
+        if (selection != null) winnerPortrait.sprite = selection.SelectedPortrait(winner - 1);
         winnerPanel.SetActive(true);
     }
 
