@@ -21,6 +21,17 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    private Vector2 knockbackVelocity;
+    private float knockbackRemaining;
+    private float knockbackDuration;
+    public bool IsBeingKnockedBack => knockbackRemaining > 0f;
+
+    public void ApplyKnockback(Vector2 direction, float speed = 5f, float duration = 0.18f)
+    {
+        if (!MovementEnabled || direction.sqrMagnitude < 0.0001f || speed <= 0f || duration <= 0f) return;
+        knockbackVelocity = direction.normalized * speed;
+        knockbackRemaining = knockbackDuration = duration;
+    }
 
     private void Awake()
     {
@@ -52,7 +63,13 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
 
-        rb.linearVelocity = moveInput * moveSpeed;
+        if (!MovementEnabled) { rb.linearVelocity = Vector2.zero; return; }
+        if (knockbackRemaining > 0f)
+        {
+            rb.linearVelocity = knockbackVelocity * (knockbackRemaining / knockbackDuration);
+            knockbackRemaining = Mathf.Max(0f, knockbackRemaining - Time.fixedDeltaTime);
+        }
+        else rb.linearVelocity = moveInput * moveSpeed;
     }
 
     // The round manager calls this
@@ -62,6 +79,8 @@ public class PlayerMovement : MonoBehaviour
         if (!canMove)
         {
             moveInput = Vector2.zero;
+            knockbackRemaining = 0f;
+            knockbackVelocity = Vector2.zero;
             rb.linearVelocity = Vector2.zero;
         }
     }
