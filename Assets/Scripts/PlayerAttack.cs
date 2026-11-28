@@ -17,6 +17,12 @@ public class PlayerAttack : MonoBehaviour
 
     public bool AttackEnabled { get; private set; } = true;
 
+    // NEW: FighterLoadout reads these as the player's own (knight) values
+    public int Damage => damage;
+    public float Cooldown => cooldown;
+    public float AttackRange => attackRange;
+    public float AttackRadius => attackRadius;
+
     private InputAction attackAction;
     private PlayerMovement movement;
     private Health health;
@@ -84,6 +90,22 @@ public class PlayerAttack : MonoBehaviour
         AttackEnabled = canAttack;
     }
 
+    // NEW: FighterLoadout calls this to give the knight / heavy their own numbers
+    public void SetStats(int newDamage, float newCooldown, float newRange, float newRadius)
+    {
+        damage = newDamage;
+        cooldown = newCooldown;
+        attackRange = newRange;
+        attackRadius = newRadius;
+    }
+
+    // NEW: FighterLoadout calls this after switching which visual is active, so the swing animation / shield check
+    // use the visual that is actually showing
+    public void RefreshVisuals()
+    {
+        visuals = GetComponentInChildren<KnightVisualInput>();
+    }
+
     // Shows the swing area when the player is selected in the Scene view
     private void OnDrawGizmosSelected()
     {
@@ -93,4 +115,3 @@ public class PlayerAttack : MonoBehaviour
         Gizmos.DrawWireSphere((Vector2)transform.position + dir * attackRange, attackRadius);
     }
 }
-

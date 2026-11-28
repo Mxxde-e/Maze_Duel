@@ -25,6 +25,11 @@ public class MazeRoundManager : MonoBehaviour
     [SerializeField] private Button startMatchButton;
     [SerializeField] private TMP_Text playerOneHealthLabel;
     [SerializeField] private TMP_Text playerTwoHealthLabel;
+    [Header("Fighter selection")]
+    [SerializeField] private FighterLoadout playerOneLoadout;
+    [SerializeField] private FighterLoadout playerTwoLoadout;
+    [SerializeField] private TMP_Dropdown playerOneFighterDropdown;   // options in this order: Knight, Mage, Heavy
+    [SerializeField] private TMP_Dropdown playerTwoFighterDropdown;
     [Header("Pause menu")]
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private Button resumeButton;
@@ -48,6 +53,7 @@ public class MazeRoundManager : MonoBehaviour
         playerOneName = "Player 1";
         playerTwoName = "Player 2";
         skipSetupOnce = false;
+        FighterSelection.Reset();
     }
 
     private void Awake()
@@ -66,6 +72,7 @@ public class MazeRoundManager : MonoBehaviour
         if (restartButton != null) restartButton.onClick.AddListener(PlayAgain);
         if (quitButton != null) quitButton.onClick.AddListener(QuitGame);
         UpdateNameLabels();
+        SetupFighterSelection();
         SetPlayersEnabled(false);
         if (skipSetupOnce || playerSetupPanel == null)
         {
@@ -138,6 +145,43 @@ public class MazeRoundManager : MonoBehaviour
         if (playerTwoHealthLabel != null) { playerTwoHealthLabel.richText = false; playerTwoHealthLabel.text = playerTwoName + "  HEALTH"; }
     }
 
+    // ---- Fighter selection ----------------------------------------------------------------
+    private void SetupFighterSelection()
+    {
+        // Show whatever was picked last time (Play Again keeps the picks), or the default knight.
+        ApplyFighter(playerOneLoadout, FighterSelection.PlayerOne);
+        ApplyFighter(playerTwoLoadout, FighterSelection.PlayerTwo);
+
+        if (playerOneFighterDropdown != null)
+        {
+            playerOneFighterDropdown.SetValueWithoutNotify((int)FighterSelection.PlayerOne);
+            playerOneFighterDropdown.onValueChanged.AddListener(OnPlayerOneFighterChanged);
+        }
+        if (playerTwoFighterDropdown != null)
+        {
+            playerTwoFighterDropdown.SetValueWithoutNotify((int)FighterSelection.PlayerTwo);
+            playerTwoFighterDropdown.onValueChanged.AddListener(OnPlayerTwoFighterChanged);
+        }
+    }
+
+    private void OnPlayerOneFighterChanged(int index)
+    {
+        FighterSelection.PlayerOne = FighterSelection.FromIndex(index);
+        ApplyFighter(playerOneLoadout, FighterSelection.PlayerOne);   // the player on screen changes right away
+    }
+
+    private void OnPlayerTwoFighterChanged(int index)
+    {
+        FighterSelection.PlayerTwo = FighterSelection.FromIndex(index);
+        ApplyFighter(playerTwoLoadout, FighterSelection.PlayerTwo);
+    }
+
+    private static void ApplyFighter(FighterLoadout loadout, FighterType type)
+    {
+        if (loadout != null) loadout.Apply(type);
+    }
+    // ---------------------------------------------------------------------------------------
+
     private void BeginMatch()
     {
         matchStarted = true;
@@ -171,6 +215,8 @@ public class MazeRoundManager : MonoBehaviour
         if (restartButton != null) restartButton.onClick.RemoveListener(PlayAgain);
         if (quitButton != null) quitButton.onClick.RemoveListener(QuitGame);
         if (startMatchButton != null) startMatchButton.onClick.RemoveListener(StartMatch);
+        if (playerOneFighterDropdown != null) playerOneFighterDropdown.onValueChanged.RemoveListener(OnPlayerOneFighterChanged);
+        if (playerTwoFighterDropdown != null) playerTwoFighterDropdown.onValueChanged.RemoveListener(OnPlayerTwoFighterChanged);
         if (playerOneHealth != null) { playerOneHealth.onHealthChanged.RemoveListener(UpdatePlayerOne); playerOneHealth.onDefeated.RemoveListener(PlayerOneDefeated); }
         if (playerTwoHealth != null) { playerTwoHealth.onHealthChanged.RemoveListener(UpdatePlayerTwo); playerTwoHealth.onDefeated.RemoveListener(PlayerTwoDefeated); }
     }

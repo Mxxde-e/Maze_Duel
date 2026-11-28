@@ -38,4 +38,12 @@ public class Health : MonoBehaviour
         IsDefeated = false;
         onHealthChanged.Invoke(CurrentHealth, maxHealth);
     }
+    // FighterLoadout calls this (before the match starts) when a fighter with different health is chosen.
+    public void SetMaxHealth(int value)
+    {
+        maxHealth = Mathf.Max(1, value);
+        CurrentHealth = maxHealth;
+        IsDefeated = false;
+        onHealthChanged.Invoke(CurrentHealth, maxHealth);
+    }
 }

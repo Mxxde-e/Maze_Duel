@@ -25,7 +25,7 @@ public class MageAttack : MonoBehaviour
     {
         movement = GetComponent<PlayerMovement>();
         health = GetComponent<Health>();
-        caster = GetComponentInChildren<MageCaster>();
+        caster = GetComponentInChildren<MageCaster>(true);   // true = also find it while the mage visual is hidden (another fighter picked)
         attackAction = new InputAction("Attack", InputActionType.Button, attackBinding);
     }
 
