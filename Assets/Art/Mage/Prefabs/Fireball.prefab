@@ -128,7 +128,7 @@ Rigidbody2D:
   m_GameObject: {fileID: 5541880993659318438}
   m_BodyType: 1
   m_Simulated: 1
-  m_UseFullKinematicContacts: 0
+  m_UseFullKinematicContacts: 1
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDamping: 0
@@ -197,3 +197,5 @@ MonoBehaviour:
   damage: 15
   lifetime: 3
   explodeTime: 0.45
+  hitSound: {fileID: 8300000, guid: 4a1370a9a3eea47019ec1c639c8b4242, type: 3}
+  hitVolume: 0.8

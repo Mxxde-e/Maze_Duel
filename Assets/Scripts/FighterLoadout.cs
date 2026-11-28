@@ -3,23 +3,6 @@ using UnityEngine;
 public enum FighterType { Knight = 0, Mage = 1, Heavy = 2 }   // same order as the dropdown options
 
 /// <summary>
-/// Remembers who picked what across scene reloads (Play Again), the same way the player names are remembered.
-/// </summary>
-public static class FighterSelection
-{
-    public static FighterType PlayerOne = FighterType.Knight;
-    public static FighterType PlayerTwo = FighterType.Knight;
-
-    public static FighterType FromIndex(int index) => (FighterType)Mathf.Clamp(index, 0, 2);
-
-    public static void Reset()
-    {
-        PlayerOne = FighterType.Knight;
-        PlayerTwo = FighterType.Knight;
-    }
-}
-
-/// <summary>
 /// Lives on each player ROOT. The player carries every fighter's visual as a child object;
 /// Apply(type) shows only the chosen one, switches on the right attack script and sets that fighter's stats.
 /// MazeRoundManager calls Apply when a dropdown changes and when the scene loads.
