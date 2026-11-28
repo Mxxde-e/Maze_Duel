@@ -23,6 +23,7 @@ public class MazeRoundManager : MonoBehaviour
     [SerializeField] private TMP_InputField playerOneNameInput;
     [SerializeField] private TMP_InputField playerTwoNameInput;
     [SerializeField] private Button startMatchButton;
+    [SerializeField] private Button changeArenaButton;
     [SerializeField] private TMP_Text playerOneHealthLabel;
     [SerializeField] private TMP_Text playerTwoHealthLabel;
     [Header("Pause menu")]
@@ -63,6 +64,7 @@ public class MazeRoundManager : MonoBehaviour
         if (playerOneHealth != null) { playerOneHealth.onHealthChanged.AddListener(UpdatePlayerOne); playerOneHealth.onDefeated.AddListener(PlayerOneDefeated); UpdatePlayerOne(playerOneHealth.CurrentHealth, playerOneHealth.MaxHealth); }
         if (playerTwoHealth != null) { playerTwoHealth.onHealthChanged.AddListener(UpdatePlayerTwo); playerTwoHealth.onDefeated.AddListener(PlayerTwoDefeated); UpdatePlayerTwo(playerTwoHealth.CurrentHealth, playerTwoHealth.MaxHealth); }
         if (startMatchButton != null) startMatchButton.onClick.AddListener(StartMatch);
+        if (changeArenaButton != null) changeArenaButton.onClick.AddListener(ReturnToSetup);
         if (resumeButton != null) resumeButton.onClick.AddListener(ResumeMatch);
         if (restartButton != null) restartButton.onClick.AddListener(PlayAgain);
         if (quitButton != null) quitButton.onClick.AddListener(QuitGame);
@@ -141,6 +143,8 @@ public class MazeRoundManager : MonoBehaviour
 
     private void BeginMatch()
     {
+        var maps = GetComponent<ArenaMapSelection>();
+        if (maps != null) maps.PrepareRound();
         var selection = GetComponent<FighterSelection>();
         if (selection != null) selection.LockChoices();
         matchStarted = true;
@@ -174,6 +178,7 @@ public class MazeRoundManager : MonoBehaviour
         if (restartButton != null) restartButton.onClick.RemoveListener(PlayAgain);
         if (quitButton != null) quitButton.onClick.RemoveListener(QuitGame);
         if (startMatchButton != null) startMatchButton.onClick.RemoveListener(StartMatch);
+        if (changeArenaButton != null) changeArenaButton.onClick.RemoveListener(ReturnToSetup);
         if (playerOneHealth != null) { playerOneHealth.onHealthChanged.RemoveListener(UpdatePlayerOne); playerOneHealth.onDefeated.RemoveListener(PlayerOneDefeated); }
         if (playerTwoHealth != null) { playerTwoHealth.onHealthChanged.RemoveListener(UpdatePlayerTwo); playerTwoHealth.onDefeated.RemoveListener(PlayerTwoDefeated); }
     }
@@ -206,13 +211,16 @@ public class MazeRoundManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 
-    public void QuitGame()
+    public void ReturnToSetup()
     {
         if (IsPaused) ResumeMatch();
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
+        skipSetupOnce = false;
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    // The pause menu leaves the match, while the application keeps running.
+    public void QuitGame()
+    {
+        ReturnToSetup();
     }
 }
