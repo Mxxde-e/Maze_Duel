@@ -6,7 +6,7 @@ A 2D top-down sword-fighting game built in Unity with C#. Two players share one 
 
 - Independent movement, sword attacks, and shield blocking for two players.
 - Each player can choose Knight (balanced sword and shield), Mage (ranged fireballs, no shield), or Heavy (slower, stronger melee and shield).
-- Knight attack/shield animations and mage casting animations with fireball sounds.
+- Four-direction idle, walking and combat poses for Knight, Heavy and Mage, with six-frame walk cycles and fireball sounds.
 - Health bars, winner portraits, and a Play Again button.
 - Optional player names shown beside health bars and on the winner screen.
 - Escape-key pause menu with Resume, Restart, Quit, and fighter-specific controls.
@@ -63,5 +63,6 @@ Chest spawning and power-up collection, map rotation, dash, ranged pickups, and 
 - UI text uses TextMesh Pro and its supplied font resources.
 
 Third-party assets retain their original licenses. The dungeon license's restrictions on raw-file redistribution must be resolved before publishing an editable source repository; no blanket open-source license is granted for third-party assets.
+
 
 
