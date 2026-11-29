@@ -125,6 +125,14 @@ public sealed class FighterCombatVfx : MonoBehaviour
     private static Color Alpha(Color color, float alpha) { color.a = alpha; return color; }
     private static Vector2 Polar(float angle, float radius) => new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
 
+    private static float CrescentTaper(float progress)
+    {
+        // Sin(float PI) can be slightly negative. Fractional Pow would then produce NaN vertices.
+        // Pin both tips to exactly zero and keep the fractional-power base nonnegative.
+        if (progress <= 0f || progress >= 1f) return 0f;
+        return Mathf.Pow(Mathf.Max(0f, Mathf.Sin(progress * Mathf.PI)), .7f);
+    }
+
     private static void Arc(Layer layer, float heading, float radius, float width, float alpha, Color color)
     {
         const int steps = 28;
@@ -133,8 +141,8 @@ public sealed class FighterCombatVfx : MonoBehaviour
             float t0 = i / (float)steps, t1 = (i + 1f) / steps;
             float a = heading + Mathf.Lerp(-82f, 82f, t0) * Mathf.Deg2Rad;
             float b = heading + Mathf.Lerp(-82f, 82f, t1) * Mathf.Deg2Rad;
-            float w0 = width * Mathf.Pow(Mathf.Sin(t0 * Mathf.PI), .7f);
-            float w1 = width * Mathf.Pow(Mathf.Sin(t1 * Mathf.PI), .7f);
+            float w0 = width * CrescentTaper(t0);
+            float w1 = width * CrescentTaper(t1);
             layer.Quad(Polar(a, radius), Polar(b, radius), Polar(b, radius - w1), Polar(a, radius - w0), Alpha(color, alpha));
         }
     }
