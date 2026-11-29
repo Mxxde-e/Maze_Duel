@@ -12,6 +12,9 @@ public class Health : MonoBehaviour
     public int MaxHealth => maxHealth;
     public bool IsDefeated { get; private set; }
 
+    // while true, TakeDamage does nothing. The shield powerup (ShieldBuff) switches this on and off.
+    public bool Invulnerable { get; set; }
+
     void Awake()
     {
         CurrentHealth = maxHealth;
@@ -19,7 +22,7 @@ public class Health : MonoBehaviour
 
     public void TakeDamage(int amount)
     {
-        if (IsDefeated || amount <= 0) return;
+        if (IsDefeated || Invulnerable || amount <= 0) return;   // Invulnerable check
 
         CurrentHealth = Mathf.Max(0, CurrentHealth - amount);
         onHealthChanged.Invoke(CurrentHealth, maxHealth);
@@ -38,12 +41,21 @@ public class Health : MonoBehaviour
         IsDefeated = false;
         onHealthChanged.Invoke(CurrentHealth, maxHealth);
     }
+
     // FighterLoadout calls this (before the match starts) when a fighter with different health is chosen.
     public void SetMaxHealth(int value)
     {
         maxHealth = Mathf.Max(1, value);
         CurrentHealth = maxHealth;
         IsDefeated = false;
+        onHealthChanged.Invoke(CurrentHealth, maxHealth);
+    }
+
+    // the heal powerup. Unlike ResetHealth it never brings a defeated player back.
+    public void HealToFull()
+    {
+        if (IsDefeated) return;
+        CurrentHealth = maxHealth;
         onHealthChanged.Invoke(CurrentHealth, maxHealth);
     }
 }
