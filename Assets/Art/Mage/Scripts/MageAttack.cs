@@ -20,11 +20,13 @@ public class MageAttack : MonoBehaviour
     private PlayerMovement movement;
     private Health health;
     private MageCaster caster;
+    private PlayerStamina stamina;
 
     private void Awake()
     {
         movement = GetComponent<PlayerMovement>();
         health = GetComponent<Health>();
+        stamina = GetComponent<PlayerStamina>();
         caster = GetComponentInChildren<MageCaster>(true);
         attackAction = new InputAction("Attack", InputActionType.Button, attackBinding);
     }
@@ -40,7 +42,10 @@ public class MageAttack : MonoBehaviour
     public bool TryAttack()
     {
         if (!AttackEnabled || health.IsDefeated || caster == null) return false;
-        return caster.Cast(movement.FacingDirection);
+        if (stamina != null && !stamina.CanSpend(stamina.CastCost)) return false;   // not enough stamina
+        if (!caster.Cast(movement.FacingDirection)) return false;                    // still on cooldown: no stamina spent
+        if (stamina != null) stamina.TrySpend(stamina.CastCost);
+        return true;
     }
 
     private void OnDestroy() => attackAction?.Dispose();

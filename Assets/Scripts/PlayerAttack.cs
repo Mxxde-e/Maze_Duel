@@ -28,6 +28,7 @@ public class PlayerAttack : MonoBehaviour
     private Health health;
     private KnightVisualInput visuals;
     private FighterCombatVfx combatVfx;
+    private PlayerStamina stamina;
     private float nextAttackTime;
 
     private void Awake()
@@ -35,6 +36,7 @@ public class PlayerAttack : MonoBehaviour
         movement = GetComponent<PlayerMovement>();
         health = GetComponent<Health>();
         combatVfx = GetComponent<FighterCombatVfx>();
+        stamina = GetComponent<PlayerStamina>();
         visuals = GetComponentInChildren<KnightVisualInput>();
         attackAction = new InputAction("Attack", InputActionType.Button, attackBinding);
     }
@@ -51,6 +53,7 @@ public class PlayerAttack : MonoBehaviour
     private void TryAttack()
     {
         if (!AttackEnabled || health.IsDefeated || Time.time < nextAttackTime || (visuals != null && visuals.IsShielding)) return;
+        if (stamina != null && !stamina.TrySpend(stamina.MeleeCost)) return;   // not enough stamina: no swing
         nextAttackTime = Time.time + cooldown;
         if (visuals != null) visuals.PlaySwing();
         if (combatVfx != null) combatVfx.PlaySwing(movement.FacingDirection, attackRange + attackRadius);

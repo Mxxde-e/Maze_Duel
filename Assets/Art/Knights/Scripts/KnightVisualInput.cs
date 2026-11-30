@@ -16,13 +16,16 @@ public class KnightVisualInput : MonoBehaviour
     private PlayerMovement movement;
     private KnightDirectionalVisual directional;
     private FighterCombatVfx combatVfx;
+    private PlayerStamina stamina;
     public bool IsShielding
     {
         get
         {
             var keys = Keyboard.current;
-            return keys != null && (movement == null || movement.MovementEnabled) &&
+            bool held = keys != null && (movement == null || movement.MovementEnabled) &&
                 (playerOne ? keys.yKey : keys.periodKey).isPressed;
+            // the shield only stays up while the player has stamina for it
+            return held && (stamina == null || stamina.ShieldAvailable);
         }
     }
 
@@ -39,12 +42,14 @@ public class KnightVisualInput : MonoBehaviour
         sprite = GetComponent<SpriteRenderer>();
         movement = GetComponentInParent<PlayerMovement>();
         combatVfx = GetComponentInParent<FighterCombatVfx>();
+        stamina = GetComponentInParent<PlayerStamina>();
         directional = GetComponent<KnightDirectionalVisual>();
     }
 
     private void OnDisable()
     {
         if (combatVfx != null) combatVfx.SetShield(false, Vector2.down);
+        if (stamina != null) stamina.SetShielding(false);
     }
 
     private void Update()
@@ -53,6 +58,7 @@ public class KnightVisualInput : MonoBehaviour
         if (keys == null) return;
         bool enabled = movement == null || movement.MovementEnabled;
         bool shield = enabled && IsShielding;
+        if (stamina != null) stamina.SetShielding(shield);   // tells stamina to drain while the shield is up
         knight.SetShield(shield);
         if (combatVfx != null && movement != null) combatVfx.SetShield(shield, movement.FacingDirection);
         if (directional == null && movement != null && Mathf.Abs(movement.FacingDirection.x) > 0.1f)
