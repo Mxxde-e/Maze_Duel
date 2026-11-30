@@ -9,16 +9,37 @@ The live values come from reading the project's prefab and scene files. The test
 
 ## Live values
 
-Read from the Player prefabs, the Fighter Loadout in `MainMaze`, and the Fireball prefab. The scene does not override these values.
+Read from the Player prefabs, the Fighter Loadout in `MainMaze`, and the Fireball prefab. The scene does not override these values. Hitbox and stamina values are the ones added in the changes below.
 
 | Fighter | Health | Move speed | Damage | Cooldown | Other |
 | --- | --- | --- | --- | --- | --- |
-| Knight | 100 | 5 | 10 | 0.5 s | Melee range 0.8, radius 0.5, shield |
-| Mage | 80 | 4.5 | 15 (fireball) | 0.8 s | Fireball speed 8, lifetime 3 s; no shield |
-| Heavy | 150 | 3.5 | 20 | 1 s | Melee range 1, radius 0.65, shield |
+| Knight | 100 | 5 | 10 | 0.5 s | Melee range 0.8, radius 0.5 (+0.15 hitbox bonus = 0.65), shield |
+| Mage | 80 | 4.5 | 15 (fireball) | 0.8 s | Fireball speed 8, lifetime 3 s, fireball collider radius 0.3 (was 0.2); no shield |
+| Heavy | 150 | 3.5 | 20 | 1 s | Melee range 1, radius 0.65 (+0.15 hitbox bonus = 0.8), shield |
 
 Controls: Player 1 moves with WASD, attacks with T and shields with Y. Player 2 moves with the arrow keys, attacks with comma and shields with period.
 Spike traps deal 12 damage once per activation and are not blocked by shields. The setup-screen HP text and the README match these values.
+
+## Changes made 
+
+**1. Stamina and shield limit** (extends the existing `PlayerStamina` script; edited `PlayerAttack`, `MageAttack` and `KnightVisualInput`)
+
+| Setting | Value |
+| --- | --- |
+| Max stamina (all fighters) | 100 |
+| Sword swing cost (Knight, Heavy) | 25 |
+| Fireball cost (Mage) | 30 |
+| Shield drain while held | 25 per second (about 4 s from full) |
+| Stamina needed to raise the shield | 15 |
+| Exhaustion | At 0 stamina, no attacking or shielding until stamina is back to 30 |
+| Regeneration | 20 per second, starting 1 s after stamina was last spent |
+
+Each player gets a small stamina bar under them (hidden when full, red when exhausted). A fireball tapped during its cooldown does not spend stamina.
+
+**2. Bigger hitboxes** (separate change)
+
+- Sword hitbox: new `hitboxBonus` of 0.15 added to the swing radius for Knight and Heavy (Knight 0.5 to 0.65, Heavy 0.65 to 0.8).
+- Fireball hitbox: collider radius on `Fireball.prefab` raised from 0.2 to 0.3.
 
 ## Test results
 
@@ -40,6 +61,15 @@ Method for every row: Ali, in the Unity Editor, using the keyboard to control bo
 | 12 | Health reaches zero once and the correct player wins | Pass |
 | 13 | Play Again, Restart, Main Menu and Change Arena leave a clean state | Pass |
 | 14 | The fireball explosion makes a sound | Pass |
+| 15 | Spamming attack as Knight gives about 4 swings, then a short lockout; attacks return after recovery | Pass |
+| 16 | Holding the shield drops it after about 4 s and it cannot be raised again until stamina recovers | Pass |
+| 17 | The shield cannot be raised below 15 stamina | Pass |
+| 18 | Mage fires about 3 fireballs, and cooldown taps spend no stamina | Pass |
+| 19 | Each player has their own stamina and bar | Pass |
+| 20 | Pause drains no stamina and Play Again resets it to full | Pass |
+| 21 | Stamina did not break existing behaviour (shield blocks, walls, one hit per attack, win and restart) | Pass |
+| 22 | Bigger sword and fireball hitboxes connect more easily for Knight, Heavy and Mage | Pass |
+| 23 | After the hitbox change: no hits through walls, one hit per swing or fireball, no self-hit, shields still block | Pass |
 
 ## What I checked in the code
 
@@ -51,11 +81,11 @@ Method for every row: Ali, in the Unity Editor, using the keyboard to control bo
 
 ## Bugs found
 
-None. No code changes were needed, so none were made.
+None found in the original combat code. The only code changes were the two requested ones above (stamina and hitboxes).
 
 ## Balance
 
-No values were changed. Balance has not been judged by a two-person playtest yet, so final balance is pending.
+No existing health, damage or cooldown values were changed (only the new stamina values and hitbox sizes above). Balance has not been judged by a two-person playtest yet, so final balance is pending.
 
 | Matchup | Result |
 | --- | --- |
@@ -70,8 +100,10 @@ No values were changed. Balance has not been judged by a two-person playtest yet
 
 - The tests were done by one person controlling both players. A two-person keyboard test (key rollover) has not been done.
 - The standalone build has not been tested.
-- Stamina, dash, chests and power-ups are not part of this work.
+- Stamina numbers (costs, drain, regeneration) are first-pass defaults and have not been tuned by a two-person playtest.
+- Dash, chests and power-ups are not part of this work.
 
 ## Commits
 
-`<FILL IN: commit IDs once pushed>`
+- Stamina and shield limit: `3e61776` (message: "Add stamina costs and shield limit")
+- Bigger hitboxes: `4cd4393` (message: "Increase attack hitboxes")
