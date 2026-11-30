@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Tilemaps;
 
 /// <summary>
-/// Puts a few chests on random floor spots of the ACTIVE arena when the match starts.
+/// Spawns one chest after a short delay, then replenishes slowly during the match.
 ///
 /// How it finds spots (so you don't have to mark any by hand):
 ///   - only the active map's "Floor" tilemap counts (inactive maps are SetActive(false), so they are skipped)
@@ -17,8 +17,14 @@ using UnityEngine.Tilemaps;
 public class ChestSpawner : MonoBehaviour
 {
     [SerializeField] private Chest chestPrefab;
-    [SerializeField] private int minChests = 2;
-    [SerializeField] private int maxChests = 4;
+    [Header("Spawn pacing (seconds of active gameplay)")]
+    [SerializeField, Min(0f)] private float firstChestDelay = 5f;
+    [SerializeField, Min(1f)] private float minSpawnInterval = 15f;
+    [SerializeField, Min(1f)] private float maxSpawnInterval = 20f;
+    [SerializeField, Range(1, 3)] private int maxUnopenedChests = 3;
+    [SerializeField, Min(1f)] private float uncollectedLifetime = 25f;
+    [SerializeField, Min(.5f)] private float openedLifetime = 2f;
+    private const float DespawnFadeSeconds = .6f;
 
     [Header("Where chests may appear")]
     [SerializeField] private string floorTilemapName = "Floor";
@@ -31,50 +37,84 @@ public class ChestSpawner : MonoBehaviour
     [SerializeField] private string[] avoidChildrenOf = { "Props", "Torches" };
 
     private PlayerMovement[] players;
-    private readonly List<Chest> spawned = new List<Chest>();
-    private readonly List<Vector2> spots = new List<Vector2>();
-    private bool done;
-    private bool sawDisabled;
+    private sealed class SpawnedChest
+    {
+        public Chest chest;
+        public Vector2 spot;
+        public float age, openedAge, fadeAge;
+        public bool fading;
+    }
+    private readonly List<SpawnedChest> spawned = new List<SpawnedChest>();
+    private MazeRoundManager round;
+    private bool started;
+    private float untilNextSpawn;
+    private Vector2 arenaCenter;
 
     private void Start()
     {
         players = FindObjectsByType<PlayerMovement>(FindObjectsSortMode.None);
+        round = FindAnyObjectByType<MazeRoundManager>();
     }
 
     private void Update()
     {
-        if (done || players == null || players.Length == 0) return;
+        // Neither menu time, pause time nor the winner screen advances any chest timer.
+        if (round == null || !round.IsMatchRunning || players == null || players.Length == 0) return;
+        TickRound(Time.deltaTime);
+    }
 
-        // MazeRoundManager keeps players disabled until the match begins (after the arena is final),
-        // so the first switch to "enabled" is the moment to place chests.
-        if (!players[0].MovementEnabled)
+    private void TickRound(float seconds)
+    {
+        if (!started)
         {
-            sawDisabled = true;
-            return;
+            started = true;
+            untilNextSpawn = firstChestDelay;
+            arenaCenter = players.Length >= 2
+                ? ((Vector2)players[0].transform.position + (Vector2)players[1].transform.position) * .5f
+                : Vector2.zero;
         }
-        if (sawDisabled || Time.timeSinceLevelLoad > 2f)
+        for (int i = spawned.Count - 1; i >= 0; i--)
         {
-            done = true;
-            SpawnChests();
+            SpawnedChest item = spawned[i];
+            if (item.chest == null) { spawned.RemoveAt(i); continue; }
+            item.age += seconds;
+            if (item.chest.IsOpened) item.openedAge += seconds;
+            if (!item.fading && (item.chest.IsOpened ? item.openedAge >= openedLifetime : item.age >= uncollectedLifetime))
+                item.fading = true;
+            if (!item.fading) continue;
+            item.fadeAge += seconds;
+            item.chest.SetDespawnProgress(item.fadeAge / DespawnFadeSeconds);
+            if (item.fadeAge < DespawnFadeSeconds) continue;
+            Destroy(item.chest.gameObject);
+            spawned.RemoveAt(i);
         }
+        untilNextSpawn -= seconds;
+        if (untilNextSpawn > 0f) return;
+        if (TrySpawnChest())
+            untilNextSpawn = Random.Range(Mathf.Max(1f, minSpawnInterval), Mathf.Max(minSpawnInterval, maxSpawnInterval));
+        else
+            untilNextSpawn = 1f; // Capacity or blocked locations: retry gently, never burst-spawn.
     }
 
     public void SpawnChests()
     {
+        // Compatibility with the old entry point: add at most one, never a batch.
+        if (round != null && round.IsMatchRunning) TrySpawnChest();
+    }
+
+    private bool TrySpawnChest()
+    {
+        int unopened = 0;
+        foreach (SpawnedChest item in spawned)
+            if (item.chest != null && !item.chest.IsOpened) unopened++;
+        if (unopened >= Mathf.Clamp(maxUnopenedChests, 1, 3)) return false;
         if (chestPrefab == null)
         {
             Debug.LogWarning("ChestSpawner: no Chest prefab assigned.", this);
-            return;
+            return false;
         }
-
-        ClearChests();
-
-        List<Vector2> candidates = CollectCandidates(out int floorCells);
-        int candidateCount = candidates.Count;
-
-        int chestCount = Random.Range(minChests, maxChests + 1);
-        int placed = 0;
-        while (placed < chestCount && candidates.Count > 0)
+        List<Vector2> candidates = CollectCandidates(out _);
+        while (candidates.Count > 0)
         {
             int i = Random.Range(0, candidates.Count);
             Vector2 spot = candidates[i];
@@ -84,22 +124,18 @@ public class ChestSpawner : MonoBehaviour
 
             // the chest's pivot is at its bottom, so drop it a little to sit centred in the tile
             Chest chest = Instantiate(chestPrefab, spot + new Vector2(0f, -0.35f), Quaternion.identity, transform);
-            spawned.Add(chest);
-            spots.Add(spot);
-            placed++;
+            spawned.Add(new SpawnedChest { chest = chest, spot = spot });
+            return true;
         }
-
-        Debug.Log($"ChestSpawner: placed {placed} of {chestCount} chests ({floorCells} floor cells, {candidateCount} valid spots).");
-        if (placed == 0)
-            Debug.LogWarning("ChestSpawner: no valid spot found. Check the floor tilemap name, or lower the clearance values.", this);
+        return false;
     }
 
     public void ClearChests()
     {
-        foreach (Chest c in spawned)
-            if (c != null) Destroy(c.gameObject);
+        foreach (SpawnedChest item in spawned)
+            if (item.chest != null) Destroy(item.chest.gameObject);
         spawned.Clear();
-        spots.Clear();
+        started = false;
     }
 
     private List<Vector2> CollectCandidates(out int floorCellCount)
@@ -111,7 +147,7 @@ public class ChestSpawner : MonoBehaviour
         List<Vector2> propPoints = CollectPropPoints();
 
         bool hasCenter = players != null && players.Length >= 2;
-        Vector2 center = hasCenter ? ((Vector2)players[0].transform.position + (Vector2)players[1].transform.position) * 0.5f : Vector2.zero;
+        Vector2 center = arenaCenter;
 
         // Active objects only, so only the map in play contributes a Floor tilemap.
         foreach (Tilemap map in FindObjectsByType<Tilemap>(FindObjectsSortMode.None))
@@ -153,8 +189,8 @@ public class ChestSpawner : MonoBehaviour
 
     private bool TooCloseToAnotherChest(Vector2 p)
     {
-        foreach (Vector2 other in spots)
-            if (Vector2.Distance(p, other) < minSpacingBetweenChests) return true;
+        foreach (SpawnedChest other in spawned)
+            if (other.chest != null && Vector2.Distance(p, other.spot) < minSpacingBetweenChests) return true;
         return false;
     }
 

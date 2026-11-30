@@ -48,6 +48,17 @@ public class Chest : MonoBehaviour
 
     private SpriteRenderer sr;
     private bool opened;
+    public bool IsOpened => opened;
+    private bool despawning;
+    public float VisualOpacity { get; private set; } = 1f;
+
+    public void SetDespawnProgress(float progress)
+    {
+        despawning = true;
+        GetComponent<Collider2D>().enabled = false;
+        VisualOpacity = 1f - Mathf.Clamp01(progress);
+        if (sr != null) sr.color = new Color(1f, 1f, 1f, VisualOpacity);
+    }
 
     private void Awake()
     {
@@ -64,7 +75,7 @@ public class Chest : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (opened) return;
+        if (opened || despawning) return;
 
         // Only players have Health, so fireballs and other triggers don't open it.
         Health player = other.GetComponentInParent<Health>();
@@ -94,7 +105,7 @@ public class Chest : MonoBehaviour
             if (i == GrantOnFrame) Grant(type, player);
             yield return new WaitForSeconds(OpenFrameTime);
         }
-        // the chest stays open on its last frame
+        // The spawner removes the open chest shortly after its reward has been granted.
     }
 
     private void Grant(PowerupType type, Health player)
