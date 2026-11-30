@@ -44735,8 +44735,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd9c527a49e55449baf91502c1bd8b64, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ChestSpawner
-  chestPrefab: {fileID: 4162626406772140602, guid: 2c621a9d9dc574c10bbad616360148a9, type: 3}
-  chestCount: 3
+  chestPrefab: {fileID: 4162626406772140602, guid: c559304e944e94165990ee4a708e9fdf, type: 3}
+  minChests: 2
+  maxChests: 4
   floorTilemapName: Floor
   minDistanceFromPlayers: 4
   centerClearRadius: 2.5

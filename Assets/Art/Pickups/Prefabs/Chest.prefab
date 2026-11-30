@@ -171,6 +171,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 03e6d1b5c781447d0b035553c3c601b0, type: 3}
   - {fileID: 21300000, guid: 6c9913cf7b0fe4104b987a6003f3db7a, type: 3}
   - {fileID: 21300000, guid: 568ea6c285d264922b1fa5ceca58722a, type: 3}
+  speedIconFrames:
+  - {fileID: 21300000, guid: 2ccff842a7237416f998cabc82a86ed6, type: 3}
+  - {fileID: 21300000, guid: de2b76dcca64347f8869ab435cf74a08, type: 3}
+  - {fileID: 21300000, guid: 0f91d58c6ff6b481f8f947b66a94428b, type: 3}
+  - {fileID: 21300000, guid: 5671fbc25facc45d18742cc8ab9fac2e, type: 3}
   healBurstFrames:
   - {fileID: 21300000, guid: 636e98ea7bc6d4e1ab4b595218f965eb, type: 3}
   - {fileID: 21300000, guid: aa834ceb9b0ba4f73bed4cf2af8b1a15, type: 3}
@@ -183,12 +188,20 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 696864b25fca642e08d16bdc9cacf601, type: 3}
   - {fileID: 21300000, guid: 3cedd4765c8df48b681416a7f7ffd232, type: 3}
   - {fileID: 21300000, guid: d10cb304cf0f64366949af91904f2ab8, type: 3}
-  possiblePowerups: 0000000001000000i
+  speedAuraFrames:
+  - {fileID: 21300000, guid: f4477ce26f83a4e9888b19999a830b03, type: 3}
+  - {fileID: 21300000, guid: b72e90c0c0b574b249217b1d5d0fca24, type: 3}
+  - {fileID: 21300000, guid: f9f7c60963b9a43619e1b528d40e5f8e, type: 3}
+  - {fileID: 21300000, guid: 155bc5a670b2443d996723d3508580be, type: 3}
+  possiblePowerups: 000000000100000002000000i
   shieldSeconds: 5
+  speedMultiplier: 1.5
+  speedSeconds: 6
   sortingOrder: 5
   bubbleOffset: {x: 0, y: 0}
   bubbleScale: 1
-  openSound: {fileID: 0}
-  healSound: {fileID: 0}
-  shieldSound: {fileID: 0}
+  openSound: {fileID: 8300000, guid: 02a7d8ea60d384bcda5b85abbbc543b4, type: 3}
+  healSound: {fileID: 8300000, guid: f64fbbdd0998043e285d2428e0f489a4, type: 3}
+  shieldSound: {fileID: 8300000, guid: e7816280b8aa442e4977fe189014dbb6, type: 3}
+  speedSound: {fileID: 8300000, guid: 20a11d05369e949c3a2dcb668aed2b5a, type: 3}
   volume: 0.8

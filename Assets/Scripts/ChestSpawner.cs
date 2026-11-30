@@ -17,7 +17,8 @@ using UnityEngine.Tilemaps;
 public class ChestSpawner : MonoBehaviour
 {
     [SerializeField] private Chest chestPrefab;
-    [SerializeField] private int chestCount = 3;
+    [SerializeField] private int minChests = 2;
+    [SerializeField] private int maxChests = 4;
 
     [Header("Where chests may appear")]
     [SerializeField] private string floorTilemapName = "Floor";
@@ -71,6 +72,7 @@ public class ChestSpawner : MonoBehaviour
         List<Vector2> candidates = CollectCandidates(out int floorCells);
         int candidateCount = candidates.Count;
 
+        int chestCount = Random.Range(minChests, maxChests + 1);
         int placed = 0;
         while (placed < chestCount && candidates.Count > 0)
         {

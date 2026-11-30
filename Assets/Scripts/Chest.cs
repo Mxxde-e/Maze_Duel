@@ -1,12 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
-public enum PowerupType { Heal, Shield }
+public enum PowerupType { Heal, Shield, Speed }
 
 /// <summary>
 /// A treasure chest. The first player to walk into it opens it and instantly gets a random powerup:
 ///   Heal   - health back to full (with a green burst)
 ///   Shield - Health.Invulnerable for shieldSeconds (with a bubble around the player)
+///   Speed  - player speed x speedMultiplier for speedSeconds (with a glowing aura at their feet)
 /// The sprite arrays are filled in by  Tools > Pickups > Build Chest Prefab.
 /// ChestSpawner places the chests; this script only handles one chest.
 /// </summary>
@@ -19,12 +20,16 @@ public class Chest : MonoBehaviour
     public Sprite[] openFrames;
     public Sprite[] healIconFrames;
     public Sprite[] shieldIconFrames;
+    public Sprite[] speedIconFrames;
     public Sprite[] healBurstFrames;
     public Sprite[] shieldBubbleFrames;
+    public Sprite[] speedAuraFrames;
 
     [Header("Powerups this chest can give")]
-    public PowerupType[] possiblePowerups = { PowerupType.Heal, PowerupType.Shield };
+    public PowerupType[] possiblePowerups = { PowerupType.Heal, PowerupType.Shield, PowerupType.Speed };
     public float shieldSeconds = 5f;
+    public float speedMultiplier = 1.5f;   // 1.5 = 50% faster
+    public float speedSeconds = 6f;
 
     [Header("Look")]
     public int sortingOrder = 5;                 // raise this if the chest hides behind the floor tiles
@@ -35,6 +40,7 @@ public class Chest : MonoBehaviour
     public AudioClip openSound;
     public AudioClip healSound;
     public AudioClip shieldSound;
+    public AudioClip speedSound;
     [Range(0f, 1f)] public float volume = 0.8f;
 
     private const float OpenFrameTime = 0.1f;
@@ -106,9 +112,17 @@ public class Chest : MonoBehaviour
                 ShieldBuff.Apply(player, shieldSeconds, shieldBubbleFrames, bubbleOffset, bubbleScale);
                 Sfx.Play(shieldSound, volume);
                 break;
+            case PowerupType.Speed:
+                PlayerMovement movement = player.GetComponent<PlayerMovement>();
+                if (movement != null)
+                    SpeedBuff.Apply(movement, speedMultiplier, speedSeconds, speedAuraFrames, bubbleOffset, bubbleScale);
+                Sfx.Play(speedSound, volume);
+                break;
         }
 
-        SpawnPopup(type == PowerupType.Heal ? healIconFrames : shieldIconFrames);
+        SpawnPopup(type == PowerupType.Heal ? healIconFrames
+                 : type == PowerupType.Shield ? shieldIconFrames
+                 : speedIconFrames);
     }
 
     // Plays once on the player, then removes itself.
