@@ -14,6 +14,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float cooldown = 0.5f;
     [SerializeField] private float attackRange = 0.8f;   // how far in front of the player the swing is centred
     [SerializeField] private float attackRadius = 0.5f;  // size of the swing area
+    [SerializeField] private float hitboxBonus = 0.15f;  // extra size added to every swing area
 
     public bool AttackEnabled { get; private set; } = true;
 
@@ -56,11 +57,11 @@ public class PlayerAttack : MonoBehaviour
         if (stamina != null && !stamina.TrySpend(stamina.MeleeCost)) return;   // not enough stamina: no swing
         nextAttackTime = Time.time + cooldown;
         if (visuals != null) visuals.PlaySwing();
-        if (combatVfx != null) combatVfx.PlaySwing(movement.FacingDirection, attackRange + attackRadius);
+        if (combatVfx != null) combatVfx.PlaySwing(movement.FacingDirection, attackRange + attackRadius + hitboxBonus);
 
         Vector2 origin = transform.position;
         Vector2 center = origin + movement.FacingDirection * attackRange;
-        Collider2D[] hits = Physics2D.OverlapCircleAll(center, attackRadius);
+        Collider2D[] hits = Physics2D.OverlapCircleAll(center, attackRadius + hitboxBonus);
 
         HashSet<Health> alreadyHit = new HashSet<Health>();
         foreach (Collider2D hit in hits)
@@ -130,6 +131,6 @@ public class PlayerAttack : MonoBehaviour
         PlayerMovement m = GetComponent<PlayerMovement>();
         Vector2 dir = (Application.isPlaying && m != null) ? m.FacingDirection : Vector2.down;
         Gizmos.color = Color.yellow;
-        Gizmos.DrawWireSphere((Vector2)transform.position + dir * attackRange, attackRadius);
+        Gizmos.DrawWireSphere((Vector2)transform.position + dir * attackRange, attackRadius + hitboxBonus);
     }
 }

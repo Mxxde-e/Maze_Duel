@@ -180,7 +180,7 @@ CircleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: -0.25, y: 0}
-  m_Radius: 0.2
+  m_Radius: 0.3
 --- !u!114 &2860069979048431937
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -197,3 +197,5 @@ MonoBehaviour:
   damage: 15
   lifetime: 3
   explodeTime: 0.45
+  hitSound: {fileID: 0}
+  hitVolume: 0.8
