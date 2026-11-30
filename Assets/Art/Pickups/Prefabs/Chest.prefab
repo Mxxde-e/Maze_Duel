@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 306967756625859313}
   - component: {fileID: 4941336370529088759}
   - component: {fileID: 4162626406772140602}
+  - component: {fileID: 7897220234553905379}
   m_Layer: 0
   m_Name: Chest
   m_TagString: Untagged
@@ -29,7 +30,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 1.4, y: 1.4, z: 1.4}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -60,7 +61,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 14e7184381e88754386d660fc7c40566, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -81,7 +82,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: bb9f5fa7568a4400eb87f82d5cb363be, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -128,7 +129,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0.4}
+  m_Offset: {x: 0, y: 0.2857143}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.125}
@@ -138,7 +139,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 0.9, y: 0.8}
+  m_Size: {x: 0.64285713, y: 0.5714286}
   m_EdgeRadius: 0
 --- !u!114 &4162626406772140602
 MonoBehaviour:
@@ -205,3 +206,16 @@ MonoBehaviour:
   shieldSound: {fileID: 8300000, guid: e7816280b8aa442e4977fe189014dbb6, type: 3}
   speedSound: {fileID: 8300000, guid: 20a11d05369e949c3a2dcb668aed2b5a, type: 3}
   volume: 0.8
+--- !u!114 &7897220234553905379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7128281891303020677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 556787d761831d645976fe3a77410f43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChestTreasureGlow
+  glowMaterial: {fileID: 2100000, guid: 13f3c777f2f6b8b4480624b15629ac20, type: 2}
