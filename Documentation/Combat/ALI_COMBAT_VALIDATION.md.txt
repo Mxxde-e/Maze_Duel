@@ -1,0 +1,77 @@
+# Ali Combat Validation
+
+- Starting commit: `d15816c`
+- Branch: `ali-combat` | Scene: `MainMaze` | Unity: 6000.6.2f1
+- Tester: Ali | Date: November 29, 2026
+
+Process note: I used Claude (an AI assistant) to help read the project files, draft this document and plan the tests.
+The live values come from reading the project's prefab and scene files. The test results below are from my own testing.
+
+## Live values
+
+Read from the Player prefabs, the Fighter Loadout in `MainMaze`, and the Fireball prefab. The scene does not override these values.
+
+| Fighter | Health | Move speed | Damage | Cooldown | Other |
+| --- | --- | --- | --- | --- | --- |
+| Knight | 100 | 5 | 10 | 0.5 s | Melee range 0.8, radius 0.5, shield |
+| Mage | 80 | 4.5 | 15 (fireball) | 0.8 s | Fireball speed 8, lifetime 3 s; no shield |
+| Heavy | 150 | 3.5 | 20 | 1 s | Melee range 1, radius 0.65, shield |
+
+Controls: Player 1 moves with WASD, attacks with T and shields with Y. Player 2 moves with the arrow keys, attacks with comma and shields with period.
+Spike traps deal 12 damage once per activation and are not blocked by shields. The setup-screen HP text and the README match these values.
+
+## Test results
+
+Method for every row: Ali, in the Unity Editor, using the keyboard to control both players, with the Console open.
+
+| # | Case | Result |
+| --- | --- | --- |
+| 1 | A sword swing damages the opponent only once | Pass |
+| 2 | Spamming the attack key cannot beat the cooldown | Pass |
+| 3 | Swords cannot hit through walls (corners and short walls) | Pass |
+| 4 | Mage fireballs cannot hurt their shooter | Pass |
+| 5 | Fireballs cannot pass through walls, including up close | Pass |
+| 6 | A fireball hits a target only once (15 damage) | Pass |
+| 7 | Knight and Heavy shields block melee and fireballs; Mage has no shield | Pass |
+| 8 | Spike traps are not blocked by shields | Pass |
+| 9 | Hurt and block feedback only happen on real hits and blocks | Pass |
+| 10 | Knockback respects walls and ends quickly | Pass |
+| 11 | No attacks or damage during pause or after the round ends | Pass |
+| 12 | Health reaches zero once and the correct player wins | Pass |
+| 13 | Play Again, Restart, Main Menu and Change Arena leave a clean state | Pass |
+| 14 | The fireball explosion makes a sound | Pass |
+
+## What I checked in the code
+
+- Melee uses a set of already-hit targets, so one swing damages each target once.
+- Fireballs ignore their shooter's colliders and explode on their first hit.
+- Walls block melee through a line check, and fireballs through collision.
+- Pausing sets the time scale to zero and turns off both players' attacks.
+- Possible weak spots I looked for (a fireball spawning past a thin wall, a cast finishing after the round ends, the missing hit sound, and the input action that is never disposed) did not cause any problem in testing.
+
+## Bugs found
+
+None. No code changes were needed, so none were made.
+
+## Balance
+
+No values were changed. Balance has not been judged by a two-person playtest yet, so final balance is pending.
+
+| Matchup | Result |
+| --- | --- |
+| Knight vs Knight | NOT RUN |
+| Knight vs Mage | NOT RUN |
+| Knight vs Heavy | NOT RUN |
+| Mage vs Mage | NOT RUN |
+| Mage vs Heavy | NOT RUN |
+| Heavy vs Heavy | NOT RUN |
+
+## Limitations
+
+- The tests were done by one person controlling both players. A two-person keyboard test (key rollover) has not been done.
+- The standalone build has not been tested.
+- Stamina, dash, chests and power-ups are not part of this work.
+
+## Commits
+
+`<FILL IN: commit IDs once pushed>`
