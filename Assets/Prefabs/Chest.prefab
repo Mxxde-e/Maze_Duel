@@ -1,0 +1,194 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7128281891303020677
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1441543820211504949}
+  - component: {fileID: 306967756625859313}
+  - component: {fileID: 4941336370529088759}
+  - component: {fileID: 4162626406772140602}
+  m_Layer: 0
+  m_Name: Chest
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1441543820211504949
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7128281891303020677}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &306967756625859313
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7128281891303020677}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: bb9f5fa7568a4400eb87f82d5cb363be, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
+--- !u!61 &4941336370529088759
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7128281891303020677}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.4}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.125}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.9, y: 0.8}
+  m_EdgeRadius: 0
+--- !u!114 &4162626406772140602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7128281891303020677}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f2ad43daf6588407cbf9411993418a5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Chest
+  closedFrames:
+  - {fileID: 21300000, guid: bb9f5fa7568a4400eb87f82d5cb363be, type: 3}
+  - {fileID: 21300000, guid: 28b48b519428340e0827209d817714a0, type: 3}
+  openFrames:
+  - {fileID: 21300000, guid: d2a1081508053480fb154c0b27f59739, type: 3}
+  - {fileID: 21300000, guid: fb0eb0fffd80d445894202fcb1f60d3b, type: 3}
+  - {fileID: 21300000, guid: f4b877535106e4b02b051ff5e05de9b3, type: 3}
+  - {fileID: 21300000, guid: 1f51fcff788d940e4863a08b643b5814, type: 3}
+  - {fileID: 21300000, guid: 1a4bf14fc4487434c8f107dd7835de13, type: 3}
+  healIconFrames:
+  - {fileID: 21300000, guid: edeca55f69d184ce7af9c9162a4b1519, type: 3}
+  - {fileID: 21300000, guid: f893ba1f1997e4f20900a9c5ef3baf57, type: 3}
+  - {fileID: 21300000, guid: 4aeb2f82693b946dd870e9ac3fb8c402, type: 3}
+  - {fileID: 21300000, guid: e55e5ce57fa184666b5cb2c794445f5a, type: 3}
+  shieldIconFrames:
+  - {fileID: 21300000, guid: d2ea17f890b0a42ba87c9f50ab9f22fb, type: 3}
+  - {fileID: 21300000, guid: 03e6d1b5c781447d0b035553c3c601b0, type: 3}
+  - {fileID: 21300000, guid: 6c9913cf7b0fe4104b987a6003f3db7a, type: 3}
+  - {fileID: 21300000, guid: 568ea6c285d264922b1fa5ceca58722a, type: 3}
+  healBurstFrames:
+  - {fileID: 21300000, guid: 636e98ea7bc6d4e1ab4b595218f965eb, type: 3}
+  - {fileID: 21300000, guid: aa834ceb9b0ba4f73bed4cf2af8b1a15, type: 3}
+  - {fileID: 21300000, guid: 5b533f7698ee8419681256e1725ae4cd, type: 3}
+  - {fileID: 21300000, guid: 7e72d38efd2e443afa9b13de0711cf15, type: 3}
+  - {fileID: 21300000, guid: a97c89aed4e824c4aa804fcf16597afd, type: 3}
+  - {fileID: 21300000, guid: 0dd0e10e535734faf8185bf51179e3cd, type: 3}
+  shieldBubbleFrames:
+  - {fileID: 21300000, guid: 003863cd2376143b1a4c963cdd70c653, type: 3}
+  - {fileID: 21300000, guid: 696864b25fca642e08d16bdc9cacf601, type: 3}
+  - {fileID: 21300000, guid: 3cedd4765c8df48b681416a7f7ffd232, type: 3}
+  - {fileID: 21300000, guid: d10cb304cf0f64366949af91904f2ab8, type: 3}
+  possiblePowerups: 0000000001000000i
+  shieldSeconds: 5
+  sortingOrder: 5
+  bubbleOffset: {x: 0, y: 0}
+  bubbleScale: 1
+  openSound: {fileID: 8300000, guid: 02a7d8ea60d384bcda5b85abbbc543b4, type: 3}
+  healSound: {fileID: 8300000, guid: f64fbbdd0998043e285d2428e0f489a4, type: 3}
+  shieldSound: {fileID: 8300000, guid: e7816280b8aa442e4977fe189014dbb6, type: 3}
+  volume: 0.8
