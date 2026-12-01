@@ -223,4 +223,14 @@ public class MazeRoundManager : MonoBehaviour
     {
         ReturnToSetup();
     }
+
+    public void QuitApplication()
+    {
+        if (IsPaused) ResumeMatch();   // put time back to normal first
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;   // Application.Quit does nothing inside the editor
+#else
+        Application.Quit();
+#endif
+    }
 }
