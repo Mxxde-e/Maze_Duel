@@ -8,6 +8,9 @@ A local two-player dungeon arena game built with **Unity and C#**. Share a keybo
 
 - **Three fighters:** Knight, Mage, and Heavy, each with different health, movement speed, and attacks.
 - **Three arenas:** Stone Crypt, Four Pillars, and Split Keep, with manual selection or a Random option.
+- **Stamina:** attacks, fireballs, and held shields consume stamina, which recovers between exchanges.
+- **Chest rewards:** timed chest spawns offer health restoration, a temporary shield, or a speed boost.
+- **Audio settings:** separate music and sound-effect volume sliders with saved settings.
 - **Combat feedback:** animated sword crescents, glowing shields, block flashes, hit sparks, hurt sounds, red damage flashes, camera shake, and knockback.
 - **Dungeon environments:** a central crest, 14 spike traps per arena, torches, stone framing, and decorative props.
 - **Player setup:** optional custom names, fighter previews, and controls that match the selected fighter.
@@ -46,8 +49,26 @@ Knight and Heavy shields block sword attacks and fireballs, and prevent attacks 
 | Fighter | Health | Play style |
 | --- | --- | --- |
 | Knight | 100 HP | Balanced movement, sword attacks, and shield blocking. |
-| Mage | 80 HP | Ranged fireballs, with no shield. |
+| Mage | 80 HP | Ranged fireballs with brief aim assist and a straight final approach; no held shield. |
 | Heavy | 150 HP | Slower movement, stronger melee attacks, a longer attack cooldown, and shield blocking. |
+
+### Stamina and fireballs
+
+Each fighter starts with 100 stamina. A sword swing costs 25, a fireball costs 30, and holding a shield drains 25 per second. Regeneration restores 20 per second after a one-second delay. At zero stamina, attacks and held shields become unavailable until stamina recovers to 30. A small bar below the fighter shows spent stamina and turns red during exhaustion.
+
+Mage fireballs briefly curve toward a visible opponent near their firing direction, leading the opponent's movement. Steering lasts up to 0.75 seconds and ends once the fireball is within 1.65 units of the opponent. The final approach is straight, giving the opponent an opportunity to dodge. Solid cover blocks aim assist, and held shields can block the projectile.
+
+### Chests and power-ups
+
+The first chest appears five seconds into the match. Later spawn attempts occur every 15-20 seconds, with at most three unopened chests at a time. Uncollected chests expire after 25 seconds; opened chests remain briefly before disappearing.
+
+Walk into a chest to open it and receive one of three rewards.
+
+| Reward | Effect |
+| --- | --- |
+| Health | Restore health to the fighter's maximum. |
+| Speed | Move 50% faster for six seconds. |
+| Shield | Gain damage protection for five seconds. |
 
 ### Arenas and hazards
 
@@ -68,7 +89,11 @@ Every arena includes the central crest and **14 individually placed spike traps*
 - **Main Menu** leaves the match and returns to fighter and arena selection without closing the game.
 - **Play Again** starts another round with full health and reset spawn positions.
 
-Pausing freezes gameplay while the background music continues. In the Unity Editor, use the **Stop** square to end Play mode.
+The settings panel provides separate music and sound-effect volume controls and remembers them between sessions. Quit Game closes the standalone application. Pausing freezes gameplay while the background music continues. In the Unity Editor, use the **Stop** square to end Play mode.
+
+## Play the Windows build
+
+Extract the entire build ZIP, open the extracted folder, and launch `Maze_Duel.exe`. Keep the executable together with `Maze_Duel_Data`, `UnityPlayer.dll`, `MonoBleedingEdge`, and the other supplied runtime files.
 
 ## Run the project
 
@@ -90,7 +115,7 @@ The project uses the **Universal Render Pipeline**, **2D Tilemaps**, **Input Sys
 
 ## Build
 
-Use Unity's **Build Profiles** window to create a Windows build with `Assets/Scenes/MainMaze.unity` included. A suitable output folder is `Builds/Windows/`.
+Use Unity's **Build Profiles** window to create a Windows build with `Assets/Scenes/MainMaze.unity` included. A suitable output folder is `Builds/Windows-Final/`.
 
 Run the generated executable and keep its accompanying data folders and DLLs together when sharing the build. Build output is excluded from Git, so cloning this repository provides the source project rather than a playable executable. Create a fresh build to include the latest changes.
 
